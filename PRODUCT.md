@@ -37,7 +37,7 @@ Every project shown is finished and used by real people, and each case study exp
 
 ## Evidence on Hand
 
-- Screenshots: `src/assets/projects/` (Duskhearth: six app screens from the store screenshot set in the Duskhearth repo, status bar cropped, plus the marketing site; Dopolavoro desktop and mobile; RingLife logo banner only).
+- Screenshots: `src/assets/projects/` (Duskhearth: app screens in the new "Focolare" design from `frontend/assets/store/shots-next/` in the Duskhearth repo, status bar cropped, plus the marketing site. That set is still incomplete: add the remaining screens (character, combat, rolls, diary, Italian story) as they land; Dopolavoro desktop and mobile; RingLife logo banner only).
 - Case study facts come from each project's README and CLAUDE.md.
 - Missing and not to be invented: RingLife app screenshots, any usage numbers or testimonials.
 
