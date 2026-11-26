@@ -32,8 +32,8 @@ Every project shown is finished and used by real people, and each case study exp
 - Content lives in `src/data/projects.ts` (bilingual, with a `visible` flag per project) and `src/i18n/ui.ts`.
 - Routes are fixed: `/`, `/en/`, `/progetti/<slug>/`, `/en/projects/<slug>/`, `/404`.
 - Projects: Duskhearth (asynchronous RPG app with an AI narrator, private beta, private repo, site duskhearth.app), RingLife (self-hosted health dashboard, open source), Dopolavoro AtacCotral (football league website, private repo, live site). CoachBoard is in the data but hidden until it goes open source.
-- Contact: plain links only (GitHub, LinkedIn, email when provided). No invitation copy, no "write to me", no "looking for a role".
-- Contact links: GitHub and LinkedIn. Email and a CV file are not published; the technology list comes from the owner's CV.
+- Contact: plain links only (GitHub, LinkedIn, Instagram @palestrini, email palestrini.cristian@gmail.com). Based in Rome, stated in the role line. No invitation copy, no "write to me", no "looking for a role".
+- Contact links: GitHub, LinkedIn, Instagram and email, all approved by the owner. No CV file is published; the technology list comes from the owner's CV.
 
 ## Evidence on Hand
 

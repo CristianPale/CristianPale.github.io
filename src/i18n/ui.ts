@@ -3,7 +3,7 @@ export type Lang = (typeof languages)[number];
 
 export const ui = {
   it: {
-    'meta.title': 'Cristian Palestrini, sviluppatore full-stack',
+    'meta.title': 'Cristian Palestrini, sviluppatore full-stack a Roma',
     'meta.description':
       'Portfolio di Cristian Palestrini: app web e mobile con Spring Boot, Angular, Ionic e modelli linguistici.',
     'nav.projects': 'Bobine',
@@ -14,7 +14,7 @@ export const ui = {
     'nav.skip': 'Vai al contenuto',
     'lang.switch': 'English',
     'lang.switchShort': 'EN',
-    'hero.role': 'Sviluppatore full‑stack',
+    'hero.role': 'Sviluppatore full‑stack a Roma',
     'hero.subtitle':
       'Progetti personali che costruisco e mantengo, con le scelte tecniche dietro ciascuno.',
     'hero.hint': 'Scegli una bobina, o scorri per proiettarle in ordine.',
@@ -61,7 +61,7 @@ export const ui = {
     'notFound.home': 'Torna alla home',
   },
   en: {
-    'meta.title': 'Cristian Palestrini, full-stack developer',
+    'meta.title': 'Cristian Palestrini, full-stack developer in Rome',
     'meta.description':
       'Portfolio of Cristian Palestrini: web and mobile apps built with Spring Boot, Angular, Ionic and language models.',
     'nav.projects': 'Reels',
@@ -72,7 +72,7 @@ export const ui = {
     'nav.skip': 'Skip to content',
     'lang.switch': 'Italiano',
     'lang.switchShort': 'IT',
-    'hero.role': 'Full‑stack developer',
+    'hero.role': 'Full‑stack developer based in Rome',
     'hero.subtitle':
       'Personal projects I build and maintain, with the technical decisions behind each one.',
     'hero.hint': 'Pick a reel, or scroll to screen them in order.',

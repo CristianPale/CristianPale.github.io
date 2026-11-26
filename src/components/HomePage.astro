@@ -19,9 +19,10 @@ const anchor = anchors(lang);
 const contacts = [
   { href: site.githubUrl, label: 'GitHub', icon: 'github' as const },
   site.linkedinUrl && { href: site.linkedinUrl, label: 'LinkedIn', icon: 'linkedin' as const },
+  site.instagramUrl && { href: site.instagramUrl, label: 'Instagram', icon: 'instagram' as const },
   site.email && { href: `mailto:${site.email}`, label: site.email, icon: 'envelope' as const },
   site.cvPath && { href: site.cvPath, label: t(lang, 'contact.cv'), icon: 'file-text' as const },
-].filter(Boolean) as { href: string; label: string; icon: 'envelope' | 'linkedin' | 'github' | 'file-text' }[];
+].filter(Boolean) as { href: string; label: string; icon: 'envelope' | 'linkedin' | 'instagram' | 'github' | 'file-text' }[];
 ---
 
 <Base lang={lang} altUrl={altUrl}>
@@ -72,7 +73,9 @@ const contacts = [
             <a href={c.href} class="group inline-flex items-center gap-3 underline decoration-1 underline-offset-[6px] hover:decoration-2">
               <Icon name={c.icon} class="size-6 shrink-0" />
               {c.label}
-              <Icon name="arrow-up-right" class="size-5 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              {!c.href.startsWith('mailto:') && (
+                <Icon name="arrow-up-right" class="size-5 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              )}
             </a>
           </li>
         ))}
