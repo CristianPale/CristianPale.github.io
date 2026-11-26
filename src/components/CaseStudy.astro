@@ -45,22 +45,17 @@ const moreWides = more.filter((s) => s.kind === 'wide');
       </ul>
     </section>
 
-    {more.length > 0 && (
-      <div
-        class:list={[
-          'mt-20 grid items-end gap-8',
-          moreWides.length > 0 && morePhones.length > 0 && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,230px)]',
-          moreWides.length === 0 && 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4',
-        ]}
-      >
-        {moreWides.map((shot) => (
-          <div class="hang-in">
-            <Shot shot={shot} framed sizes="(min-width: 1080px) 900px, 100vw" />
-          </div>
-        ))}
+    {moreWides.map((shot) => (
+      <div class="hang-in mt-20">
+        <Shot shot={shot} framed sizes="(min-width: 1240px) 1180px, 100vw" />
+      </div>
+    ))}
+
+    {morePhones.length > 0 && (
+      <div class="mt-20 grid grid-cols-2 items-end gap-8 sm:grid-cols-3 lg:max-w-[820px]">
         {morePhones.map((shot) => (
-          <div class:list={['hang-in', moreWides.length > 0 && 'max-w-[230px]']}>
-            <Shot shot={shot} framed sizes="(min-width: 1024px) 230px, 45vw" />
+          <div class="hang-in">
+            <Shot shot={shot} framed sizes="(min-width: 1024px) 250px, 45vw" />
           </div>
         ))}
       </div>

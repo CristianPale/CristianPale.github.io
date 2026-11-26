@@ -33,13 +33,13 @@ Every project shown is finished and used by real people, and each case study exp
 - Routes are fixed: `/`, `/en/`, `/progetti/<slug>/`, `/en/projects/<slug>/`, `/404`.
 - Projects: Duskhearth (asynchronous RPG app with an AI narrator, private beta, private repo, site duskhearth.app), RingLife (self-hosted health dashboard, open source), Dopolavoro AtacCotral (football league website, private repo, live site). CoachBoard is in the data but hidden until it goes open source.
 - Contact: plain links only (GitHub, LinkedIn, email when provided). No invitation copy, no "write to me", no "looking for a role".
-- Open: email, LinkedIn URL and CV file are not provided yet; the owner will send the CV, which defines the technology list.
+- Contact links: GitHub and LinkedIn. Email and a CV file are not published; the technology list comes from the owner's CV.
 
 ## Evidence on Hand
 
-- Screenshots: `src/assets/projects/` (Duskhearth app screens from its marketing site, Dopolavoro desktop and mobile, RingLife logo banner only).
+- Screenshots: `src/assets/projects/` (Duskhearth: six app screens from the store screenshot set in the Duskhearth repo, status bar cropped, plus the marketing site; Dopolavoro desktop and mobile; RingLife logo banner only).
 - Case study facts come from each project's README and CLAUDE.md.
-- Missing and not to be invented: RingLife app screenshots, new Duskhearth app screenshots (owner will provide), any usage numbers or testimonials.
+- Missing and not to be invented: RingLife app screenshots, any usage numbers or testimonials.
 
 ## Product Principles
 

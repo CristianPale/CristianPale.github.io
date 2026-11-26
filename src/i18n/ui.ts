@@ -36,7 +36,9 @@ export const ui = {
     'skills.backend': 'Backend',
     'skills.frontend': 'Frontend e mobile',
     'skills.ai': 'AI',
-    'skills.infra': 'Infrastruttura',
+    'skills.data': 'Database',
+    'skills.infra': 'Cloud e DevOps',
+    'skills.basics': 'Basi',
     'about.title': 'Chi sono',
     'contact.title': 'Contatti',
     'contact.email': 'Email',
@@ -89,7 +91,9 @@ export const ui = {
     'skills.backend': 'Backend',
     'skills.frontend': 'Frontend and mobile',
     'skills.ai': 'AI',
-    'skills.infra': 'Infrastructure',
+    'skills.data': 'Databases',
+    'skills.infra': 'Cloud and DevOps',
+    'skills.basics': 'Basics',
     'about.title': 'About',
     'contact.title': 'Contact',
     'contact.email': 'Email',
@@ -134,20 +138,24 @@ export function projectUrl(lang: Lang, slug: string): string {
 // TODO: rewrite the bio in your own words before publishing.
 export const about = {
   it: [
-    'Sviluppo applicazioni dal database all’interfaccia. Lavoro soprattutto con Java e Spring Boot nel backend e con Angular, Ionic e Capacitor per web e mobile.',
+    'Sviluppo applicazioni dal database all’interfaccia, come sviluppatore full‑stack dal 2021.',
+    'Nel lavoro mi occupo di portali aziendali con Java e Spring Boot, Angular e database Oracle e PostgreSQL. Nei progetti personali uso anche Ionic e Capacitor per le app mobile.',
     'Negli ultimi progetti ho messo i modelli linguistici dentro prodotti veri: un narratore per un gioco di ruolo, la generazione di schede di allenamento. Mi interessa decidere cosa lasciare al modello e cosa deve restare codice deterministico e testato.',
     'Porto i progetti fino al rilascio: build iOS e Android, server Linux, backup, monitoraggio, e documentazione per chi li usa.',
   ],
   en: [
-    'I build applications from the database to the interface. I mostly work with Java and Spring Boot on the backend, and with Angular, Ionic and Capacitor for web and mobile.',
+    'I build applications from the database to the interface, as a full‑stack developer since 2021.',
+    'At work I build business portals with Java and Spring Boot, Angular, and Oracle and PostgreSQL databases. In my own projects I also use Ionic and Capacitor for mobile apps.',
     'In my recent projects I put language models inside real products: a narrator for a role-playing game, a generator for volleyball training plans. I care about deciding what the model should do and what must stay deterministic, tested code.',
     'I take projects all the way to release: iOS and Android builds, Linux servers, backups, monitoring, and documentation for the people who use them.',
   ],
 } satisfies Record<Lang, string[]>;
 
 export const skills = [
-  { key: 'skills.backend', items: ['Java', 'Spring Boot', 'PostgreSQL', 'pgvector', 'Flyway', 'SQLite', 'Node.js'] },
-  { key: 'skills.frontend', items: ['TypeScript', 'Angular', 'Ionic', 'Capacitor', 'React', 'Tailwind CSS'] },
+  { key: 'skills.backend', items: ['Java', 'Spring Boot', 'Node.js'] },
+  { key: 'skills.frontend', items: ['TypeScript', 'JavaScript', 'Angular', 'HTML', 'CSS', 'Tailwind CSS', 'Ionic', 'Capacitor', 'React'] },
+  { key: 'skills.data', items: ['PostgreSQL', 'Oracle', 'MySQL', 'SQLite', 'pgvector', 'Flyway'] },
   { key: 'skills.ai', items: ['Claude API', 'Gemini API', 'RAG', 'Embeddings', 'Prompt design'] },
-  { key: 'skills.infra', items: ['Linux VPS', 'Docker', 'Caddy', 'GitHub Actions', 'Cloudflare', 'Supabase'] },
+  { key: 'skills.infra', items: ['AWS', 'Linux', 'Docker', 'Git', 'GitLab CI/CD', 'GitHub Actions', 'Jenkins', 'Caddy', 'Cloudflare', 'Supabase'] },
+  { key: 'skills.basics', items: ['Python', 'Pandas', 'C#', 'Oracle Cloud (OCI)'] },
 ] as const satisfies { key: UiKey; items: string[] }[];

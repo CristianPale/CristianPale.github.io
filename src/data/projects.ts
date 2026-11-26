@@ -6,10 +6,14 @@ import dhStoryIt from '../assets/projects/duskhearth/story-it.webp';
 import dhStoryEn from '../assets/projects/duskhearth/story-en.webp';
 import dhCombatIt from '../assets/projects/duskhearth/combat-it.webp';
 import dhCombatEn from '../assets/projects/duskhearth/combat-en.webp';
-import dhCharacterIt from '../assets/projects/duskhearth/character-it.webp';
-import dhCharacterEn from '../assets/projects/duskhearth/character-en.webp';
 import dhRollsIt from '../assets/projects/duskhearth/rolls-it.webp';
 import dhRollsEn from '../assets/projects/duskhearth/rolls-en.webp';
+import dhPaceIt from '../assets/projects/duskhearth/pace-it.webp';
+import dhPaceEn from '../assets/projects/duskhearth/pace-en.webp';
+import dhCharacterIt from '../assets/projects/duskhearth/character-it.webp';
+import dhCharacterEn from '../assets/projects/duskhearth/character-en.webp';
+import dhDiaryIt from '../assets/projects/duskhearth/diary-it.webp';
+import dhDiaryEn from '../assets/projects/duskhearth/diary-en.webp';
 import rlCover from '../assets/projects/ringlife/cover.png';
 import dlHome from '../assets/projects/dopolavoro/home.png';
 import dlStandings from '../assets/projects/dopolavoro/classifica.png';
@@ -114,9 +118,11 @@ export const projects: Project[] = [
         cover: { src: dhSite, alt: 'Home page del sito duskhearth.app', kind: 'wide' },
         gallery: [
           { src: dhStoryIt, alt: 'Schermata della storia: la narrazione del turno', kind: 'phone' },
-          { src: dhCombatIt, alt: 'Schermata del combattimento: scelta dell’arma e del bersaglio', kind: 'phone' },
+          { src: dhCombatIt, alt: 'Combattimento: il tuo turno, scelta dell’arma', kind: 'phone' },
+          { src: dhRollsIt, alt: 'Un tiro di dado chiesto dal Narratore, con l’esito', kind: 'phone' },
+          { src: dhPaceIt, alt: 'Le azioni del turno mentre il Narratore prepara la risposta', kind: 'phone' },
           { src: dhCharacterIt, alt: 'Scheda del personaggio', kind: 'phone' },
-          { src: dhRollsIt, alt: 'Schermata dei tiri di dado', kind: 'phone' },
+          { src: dhDiaryIt, alt: 'Diario: le azioni e i tiri di dado di un turno', kind: 'phone' },
         ],
       },
       en: {
@@ -151,9 +157,11 @@ export const projects: Project[] = [
         cover: { src: dhSite, alt: 'Home page of the duskhearth.app website', kind: 'wide' },
         gallery: [
           { src: dhStoryEn, alt: 'Story screen: the narration of a turn', kind: 'phone' },
-          { src: dhCombatEn, alt: 'Combat screen: choosing a weapon and a target', kind: 'phone' },
+          { src: dhCombatEn, alt: 'Combat: your turn, choosing a weapon', kind: 'phone' },
+          { src: dhRollsEn, alt: 'A dice roll requested by the Narrator, with its result', kind: 'phone' },
+          { src: dhPaceEn, alt: 'Turn actions and the countdown to the next turn', kind: 'phone' },
           { src: dhCharacterEn, alt: 'Character sheet', kind: 'phone' },
-          { src: dhRollsEn, alt: 'Dice rolls screen', kind: 'phone' },
+          { src: dhDiaryEn, alt: 'Diary: the actions and dice rolls of a turn', kind: 'phone' },
         ],
       },
     },
