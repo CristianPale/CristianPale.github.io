@@ -16,7 +16,7 @@ export const ui = {
     'lang.switchShort': 'EN',
     'hero.role': 'Sviluppatore full‑stack',
     'hero.subtitle':
-      'Tre progetti finiti e in uso, esposti con le scelte tecniche dietro ciascuno.',
+      'Progetti personali che costruisco e mantengo, con le scelte tecniche dietro ciascuno.',
     'hero.hint': 'Entra in una sala o scorri per visitarle in ordine.',
     'board.title': 'Sale',
     'room.number': 'Sala',
@@ -71,7 +71,7 @@ export const ui = {
     'lang.switchShort': 'IT',
     'hero.role': 'Full‑stack developer',
     'hero.subtitle':
-      'Three finished projects in use, shown with the technical decisions behind each one.',
+      'Personal projects I build and maintain, with the technical decisions behind each one.',
     'hero.hint': 'Step into a room, or scroll to walk through them in order.',
     'board.title': 'Rooms',
     'room.number': 'Room',
