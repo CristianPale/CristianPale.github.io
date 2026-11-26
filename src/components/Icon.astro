@@ -1,0 +1,34 @@
+---
+// Phosphor icons (regular weight), inlined as SVG.
+import arrowUpRight from '@phosphor-icons/core/assets/regular/arrow-up-right.svg?raw';
+import arrowRight from '@phosphor-icons/core/assets/regular/arrow-right.svg?raw';
+import arrowLeft from '@phosphor-icons/core/assets/regular/arrow-left.svg?raw';
+import github from '@phosphor-icons/core/assets/regular/github-logo.svg?raw';
+import linkedin from '@phosphor-icons/core/assets/regular/linkedin-logo.svg?raw';
+import envelope from '@phosphor-icons/core/assets/regular/envelope-simple.svg?raw';
+import fileText from '@phosphor-icons/core/assets/regular/file-text.svg?raw';
+import lock from '@phosphor-icons/core/assets/regular/lock-simple.svg?raw';
+import globe from '@phosphor-icons/core/assets/regular/globe-simple.svg?raw';
+
+const icons = {
+  'arrow-up-right': arrowUpRight,
+  'arrow-right': arrowRight,
+  'arrow-left': arrowLeft,
+  github,
+  linkedin,
+  envelope,
+  'file-text': fileText,
+  lock,
+  globe,
+};
+
+interface Props {
+  name: keyof typeof icons;
+  class?: string;
+}
+
+const { name, class: className = 'size-4' } = Astro.props;
+const svg = icons[name].replace('<svg ', `<svg aria-hidden="true" class="${className}" `);
+---
+
+<Fragment set:html={svg} />

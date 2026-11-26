@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import type { Shot } from '../data/projects';
+
+interface Props {
+  shot: Shot;
+  sizes: string;
+  class?: string;
+  loading?: 'eager' | 'lazy';
+}
+
+const { shot, sizes, class: className = '', loading = 'lazy' } = Astro.props;
+const widths = shot.kind === 'phone' ? [240, 360, 480, 640] : [480, 800, 1200, 1600, 2000];
+---
+
+<Image
+  src={shot.src}
+  alt={shot.alt}
+  widths={widths.filter((w) => w <= shot.src.width)}
+  sizes={sizes}
+  loading={loading}
+  decoding="async"
+  class:list={['block h-auto w-full border border-line bg-surface shot-shadow', shot.kind === 'phone' ? 'rounded-[20px]' : 'rounded-xl', className]}
+/>

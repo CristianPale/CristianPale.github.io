@@ -1,0 +1,78 @@
+---
+import '../styles/global.css';
+import { t, homeUrl, type Lang } from '../i18n/ui';
+import { site } from '../data/site';
+import Icon from '../components/Icon.astro';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  /** URL of the same page in the other language. */
+  altUrl: string;
+}
+
+const { lang, title, description, altUrl } = Astro.props;
+const otherLang: Lang = lang === 'it' ? 'en' : 'it';
+const pageTitle = title ? `${title} | ${site.name}` : t(lang, 'meta.title');
+const pageDescription = description ?? t(lang, 'meta.description');
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const home = homeUrl(lang);
+const anchors = lang === 'it'
+  ? { projects: 'progetti', skills: 'competenze', about: 'chi-sono', contact: 'contatti' }
+  : { projects: 'projects', skills: 'skills', about: 'about', contact: 'contact' };
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    <link rel="alternate" hreflang={otherLang} href={new URL(altUrl, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'it' ? 'it_IT' : 'en_US'} />
+    <meta name="theme-color" content="#f4f4f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)" />
+  </head>
+  <body class="min-h-[100dvh] bg-bg font-sans text-fg">
+    <header class="sticky top-0 z-20 border-b border-line/70 bg-bg/85 backdrop-blur">
+      <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 md:px-8">
+        <a href={home} class="font-semibold tracking-tight">{site.name}</a>
+        <div class="flex items-center gap-1 text-sm md:gap-2">
+          <a href={`${home}#${anchors.projects}`} class="hidden rounded-full px-3 py-2 text-muted hover:text-fg sm:inline-block">{t(lang, 'nav.projects')}</a>
+          <a href={`${home}#${anchors.about}`} class="hidden rounded-full px-3 py-2 text-muted hover:text-fg sm:inline-block">{t(lang, 'nav.about')}</a>
+          <a href={`${home}#${anchors.contact}`} class="rounded-full px-3 py-2 text-muted hover:text-fg">{t(lang, 'nav.contact')}</a>
+          <a
+            href={altUrl}
+            hreflang={otherLang}
+            lang={otherLang}
+            class="ml-1 rounded-full border border-line px-3 py-1.5 font-mono text-xs text-muted hover:border-fg hover:text-fg"
+            aria-label={t(lang, 'lang.switch')}
+          >{t(lang, 'lang.switchShort')}</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="border-t border-line">
+      <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-10 text-sm text-muted md:flex-row md:items-center md:justify-between md:px-8">
+        <p>© {new Date().getFullYear()} {site.name}</p>
+        <a href={`${site.githubUrl}/${site.githubUser}.github.io`} class="inline-flex items-center gap-2 hover:text-fg">
+          <Icon name="github" />
+          {t(lang, 'footer.source')}
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>
