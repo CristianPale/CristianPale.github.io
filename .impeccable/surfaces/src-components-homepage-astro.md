@@ -15,7 +15,7 @@ THESIS: The portfolio is a projection booth running three reels. It refuses the 
 
 OWN-WORLD: Booth darkness in both OS themes (#0d0c0b, panels #171512, rules #2f2b26), tungsten cream text (#efe5d2, dim #b3a78f), aluminium film cans with cream tape labels, one red "now showing" lamp for live status. Big Shoulders Display for names, Familjen Grotesk for reading, IBM Plex Mono only for reel numbers and booth data.
 
-STORY: The visitor reads who the owner is, picks a can from the rack or scrolls, watches each reel count down and light, reads the projectionist's sheet (year, status, film stock, links), opens a reel for the full case study, and leaves after the screening with about, techniques and links.
+STORY: The visitor reads who the owner is, picks a can from the rack or scrolls, watches each reel count down and light, reads the projectionist's sheet (year, status, film stock, links), opens a reel for the full case study, and leaves after the screening with about, skills and links.
 
 FIRST VIEWPORT: Left, the name in large condensed caps with the role in italic under it, one intro line and one hint. Right, the rack panel headed "Cabina · in programma" with three film cans seen from above, each linking to its reel.
 

@@ -119,7 +119,7 @@ components:
 
 **Creative North Star: "The Projection Booth"**
 
-The site is a small projection booth running three reels. The visitor enters the dark booth, reads who the owner is, and sees the rack: a panel of film cans seen from above, each with a cream tape label naming the reel. Each project is then a reel: a leader countdown counts 3-2-1, the lamp lights the screen with the project's main shot, and the projectionist's sheet beside it lists year, status and film stock with the links. A dashed changeover line hands off to the next reel; after the last one ("End of screening") the house lights stay low for about, techniques and contact links.
+The site is a small projection booth running three reels. The visitor enters the dark booth, reads who the owner is, and sees the rack: a panel of film cans seen from above, each with a cream tape label naming the reel. Each project is then a reel: a leader countdown counts 3-2-1, the lamp lights the screen with the project's main shot, and the projectionist's sheet beside it lists year, status and film stock with the links. A dashed changeover line hands off to the next reel; after the last one ("End of screening") the house lights stay low for about, skills and contact links.
 
 The booth is dark in both OS themes, on purpose: a film is watched with the lights off. The only light is tungsten cream text, the projected screens, and one red "now showing" lamp reserved for live status. Density is moderate and the pace is sequential, one reel after another, each repeating the same anatomy. The projects (their screenshots) are the content; cans, leader, screen frame and sheet are booth equipment that presents them.
 
@@ -175,7 +175,7 @@ A warm near-black booth lit only by tungsten, with one red lamp for live state.
 - **Role Italic** (400 italic, clamp(1.4rem, 2.6vw, 2rem), -0.02em, dim): the role under the name; the media line beside a reel title is 18px italic dim.
 - **Headline** (400, clamp(1.4rem, 2.4vw, 1.9rem), 1.3, -0.015em): the about lead and contact links. The case summary runs clamp(1.5rem, 2.8vw, 2.25rem) at 1.25, max 38ch.
 - **Title** (600, clamp(1.35rem, 2.2vw, 1.75rem), -0.02em): decision headings in the case study.
-- **Body** (400, 17px, 1.6, max 62ch): about, built list, decisions (dim), stack, techniques.
+- **Body** (400, 17px, 1.6, max 62ch): about, built list, decisions (dim), stack, skills.
 - **Sheet** (400, 14px, 1.4): the projectionist's sheet rows; sheet links 15px; rack captions 13px.
 - **Booth Data** (`.booth-data`: Plex Mono 400, 12px, uppercase, 0.04em, tabular): the rack header and count, reel numbers and year on tapes (9-10px), the year cell (13px), the still caption, the changeover line.
 
