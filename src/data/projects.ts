@@ -186,7 +186,7 @@ export const projects: Project[] = [
             body: 'L’app imposta l’orologio dell’anello, legge lo storico e si disconnette. Il server non parla mai con l’anello: riceve i dati via HTTPS, anche fuori casa tramite Tailscale, senza porte aperte su internet.',
           },
           {
-            title: 'Un progetto open source vero',
+            title: 'Gestito come un progetto open source',
             body: 'Licenza, CHANGELOG, guida per i contributi, policy di sicurezza, test solo con dati sintetici e release automatiche dell’app per Home Assistant.',
           },
         ],
@@ -211,7 +211,7 @@ export const projects: Project[] = [
             body: 'The app sets the ring’s clock, reads the history and disconnects. The server never talks to the ring: it receives data over HTTPS, also away from home through Tailscale, with no port open to the internet.',
           },
           {
-            title: 'A real open source project',
+            title: 'Run as an open source project',
             body: 'License, CHANGELOG, contribution guide, security policy, tests with synthetic data only, and automated releases of the Home Assistant app.',
           },
         ],

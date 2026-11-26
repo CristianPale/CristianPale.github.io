@@ -22,7 +22,7 @@ const phones = text.gallery.filter((s) => s.kind === 'phone');
 const wides = text.gallery.filter((s) => s.kind === 'wide');
 ---
 
-<Base lang={lang} title={project.name} description={text.tagline} altUrl={projectUrl(otherLang, project.slug)}>
+<Base lang={lang} title={project.name} description={text.tagline} altUrl={projectUrl(otherLang, project.slug)} ogImage={`/og/${project.slug}.jpg`}>
   <article class="mx-auto max-w-6xl px-4 pb-24 pt-10 md:px-8 md:pt-14">
     <a href={`${homeUrl(lang)}#${projectsAnchor}`} class="inline-flex items-center gap-2 text-sm text-muted hover:text-fg">
       <Icon name="arrow-left" />
@@ -116,13 +116,13 @@ const wides = text.gallery.filter((s) => s.kind === 'wide');
     </section>
 
     {wides.length > 0 && (
-      <section class="mt-20 space-y-6" aria-label={t(lang, 'case.gallery')}>
+      <div class="mt-20 space-y-6">
         {wides.map((shot) => (
           <div class="reveal">
             <Shot shot={shot} sizes="(min-width: 1152px) 1088px, 100vw" />
           </div>
         ))}
-      </section>
+      </div>
     )}
 
     <section class="mt-20 grid gap-6 lg:grid-cols-12">
@@ -141,7 +141,7 @@ const wides = text.gallery.filter((s) => s.kind === 'wide');
       >
         <span>
           <span class="block text-sm text-muted">{t(lang, 'case.next')}</span>
-          <span class="mt-1 block text-2xl font-semibold tracking-tight md:text-3xl">{next.name}</span>
+          <span class="mt-1 block text-2xl font-semibold tracking-tight underline-offset-4 group-hover:text-accent group-hover:underline md:text-3xl">{next.name}</span>
         </span>
         <Icon name="arrow-right" class="size-6 text-accent transition-transform group-hover:translate-x-1" />
       </a>

@@ -11,6 +11,7 @@ export const ui = {
     'nav.about': 'Chi sono',
     'nav.contact': 'Contatti',
     'nav.home': 'Home',
+    'nav.skip': 'Vai al contenuto',
     'lang.switch': 'English',
     'lang.switchShort': 'EN',
     'hero.role': 'Sviluppatore full‑stack',
@@ -20,7 +21,7 @@ export const ui = {
     'hero.visualAlt':
       'Schermate di Duskhearth sul telefono e del sito Dopolavoro AtacCotral su desktop',
     'projects.title': 'Progetti',
-    'projects.intro': 'Prodotti finiti e usati da persone vere, non esercizi da tutorial.',
+    'projects.intro': 'Prodotti finiti, usati da persone vere.',
     'projects.caseStudy': 'Leggi il progetto',
     'projects.site': 'Sito',
     'projects.repo': 'Codice',
@@ -45,6 +46,9 @@ export const ui = {
     'case.gallery': 'Schermate',
     'case.next': 'Progetto successivo',
     'footer.source': 'Codice di questo sito',
+    'notFound.title': 'Pagina non trovata',
+    'notFound.text': 'Questo indirizzo non esiste. Forse cercavi uno dei progetti.',
+    'notFound.home': 'Torna alla home',
   },
   en: {
     'meta.title': 'Cristian Palestrini, full-stack developer',
@@ -55,6 +59,7 @@ export const ui = {
     'nav.about': 'About',
     'nav.contact': 'Contact',
     'nav.home': 'Home',
+    'nav.skip': 'Skip to content',
     'lang.switch': 'Italiano',
     'lang.switchShort': 'IT',
     'hero.role': 'Full‑stack developer',
@@ -64,7 +69,7 @@ export const ui = {
     'hero.visualAlt':
       'Duskhearth screens on a phone and the Dopolavoro AtacCotral website on desktop',
     'projects.title': 'Projects',
-    'projects.intro': 'Finished products that real people use, not tutorial exercises.',
+    'projects.intro': 'Finished products that real people use.',
     'projects.caseStudy': 'Read the case study',
     'projects.site': 'Website',
     'projects.repo': 'Code',
@@ -89,6 +94,9 @@ export const ui = {
     'case.gallery': 'Screens',
     'case.next': 'Next project',
     'footer.source': 'Source of this site',
+    'notFound.title': 'Page not found',
+    'notFound.text': 'This address does not exist. You may be looking for one of the projects.',
+    'notFound.home': 'Back to the home page',
   },
 } as const;
 
@@ -111,12 +119,12 @@ export function projectUrl(lang: Lang, slug: string): string {
 export const about = {
   it: [
     'Sviluppo applicazioni dal database all’interfaccia. Lavoro soprattutto con Java e Spring Boot nel backend e con Angular, Ionic e Capacitor per web e mobile.',
-    'Negli ultimi progetti ho messo i modelli linguistici dentro prodotti veri: un narratore per un gioco di ruolo, la generazione di schede di allenamento. Mi interessa la parte difficile, cioè decidere cosa lasciare al modello e cosa deve restare codice deterministico e testato.',
+    'Negli ultimi progetti ho messo i modelli linguistici dentro prodotti veri: un narratore per un gioco di ruolo, la generazione di schede di allenamento. Mi interessa decidere cosa lasciare al modello e cosa deve restare codice deterministico e testato.',
     'Porto i progetti fino al rilascio: build iOS e Android, server Linux, backup, monitoraggio, e documentazione per chi li usa.',
   ],
   en: [
     'I build applications from the database to the interface. I mostly work with Java and Spring Boot on the backend, and with Angular, Ionic and Capacitor for web and mobile.',
-    'In my recent projects I put language models inside real products: a narrator for a role-playing game, a generator for volleyball training plans. The part I care about is deciding what the model should do and what must stay deterministic, tested code.',
+    'In my recent projects I put language models inside real products: a narrator for a role-playing game, a generator for volleyball training plans. I care about deciding what the model should do and what must stay deterministic, tested code.',
     'I take projects all the way to release: iOS and Android builds, Linux servers, backups, monitoring, and documentation for the people who use them.',
   ],
 } satisfies Record<Lang, string[]>;

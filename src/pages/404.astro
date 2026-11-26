@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { t, homeUrl, projectUrl } from '../i18n/ui';
+import { visibleProjects } from '../data/projects';
+
+// GitHub Pages serves this file for every unknown path, so it is bilingual.
+---
+
+<Base lang="it" title={t('it', 'notFound.title')} altUrl="/en/">
+  <section class="mx-auto grid max-w-6xl gap-16 px-4 py-20 md:px-8 md:py-28 lg:grid-cols-2">
+    {(['it', 'en'] as const).map((lang) => {
+      // One h1 per page: the English half uses h2.
+      const Heading = lang === 'it' ? 'h1' : 'h2';
+      return (
+      <div lang={lang}>
+        <p class="font-mono text-sm text-muted">404</p>
+        <Heading class="mt-3 text-4xl font-semibold tracking-tighter md:text-5xl">{t(lang, 'notFound.title')}</Heading>
+        <p class="mt-4 max-w-[46ch] text-lg text-muted">{t(lang, 'notFound.text')}</p>
+        <ul class="mt-8 space-y-2">
+          {visibleProjects.map((p) => (
+            <li>
+              <a href={projectUrl(lang, p.slug)} class="inline-flex items-center gap-2 text-accent underline-offset-4 hover:underline">
+                {p.name}
+                <Icon name="arrow-right" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a href={homeUrl(lang)} class="mt-10 inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium hover:border-fg">
+          <Icon name="arrow-left" />
+          {t(lang, 'notFound.home')}
+        </a>
+      </div>
+      );
+    })}
+  </section>
+</Base>
