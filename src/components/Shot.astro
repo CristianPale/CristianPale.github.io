@@ -7,11 +7,9 @@ interface Props {
   sizes: string;
   class?: string;
   loading?: 'eager' | 'lazy';
-  /** Hang the screenshot as a framed work (mat + frame). */
-  framed?: boolean;
 }
 
-const { shot, sizes, class: className = '', loading = 'lazy', framed = false } = Astro.props;
+const { shot, sizes, class: className = '', loading = 'lazy' } = Astro.props;
 const widths = shot.kind === 'phone' ? [240, 360, 480, 640] : [480, 800, 1200, 1600, 2000];
 const image = {
   src: shot.src,
@@ -23,12 +21,4 @@ const image = {
 };
 ---
 
-{
-  framed ? (
-    <figure class:list={['work m-0', shot.kind === 'phone' && 'is-phone', className]}>
-      <Image {...image} class="block h-auto w-full" />
-    </figure>
-  ) : (
-    <Image {...image} class:list={['block h-auto w-full', className]} />
-  )
-}
+<Image {...image} class:list={['block h-auto w-full', className]} />

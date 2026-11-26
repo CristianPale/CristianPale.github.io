@@ -1,43 +1,42 @@
 ---
 name: Cristian Palestrini
-description: A personal portfolio staged as a small exhibition, with one painted room per project.
+description: A personal portfolio staged as a projection booth running one reel per project.
 colors:
-  plaster: "#e8e9e7"
-  plaster-ink: "#1c1d1f"
-  plaster-muted: "#55575c"
-  plaster-line: "#cbccc9"
-  charcoal-plaster: "#18191b"
-  charcoal-ink: "#e6e6e3"
-  charcoal-muted: "#a6a7ab"
-  charcoal-line: "#34353a"
-  wall-teal: "#1d4743"
-  wall-teal-ink: "#e3efec"
-  wall-anthracite: "#2b2d31"
-  wall-anthracite-ink: "#e7e8ea"
-  wall-brick: "#8a3427"
-  wall-brick-ink: "#f7e6e2"
-  board-felt: "#141516"
-  board-felt-dark: "#0c0d0e"
-  board-ink: "#e7e8ea"
-  label-card: "#fbfbfa"
-  label-ink: "#1d1e20"
-  label-muted: "#55575c"
-  frame: "#151617"
-  selection-teal: "#1d4743"
-  selection-teal-dark: "#8cc9bd"
+  booth: "#0d0c0b"
+  booth-2: "#171512"
+  rule: "#2f2b26"
+  tungsten: "#efe5d2"
+  tungsten-dim: "#b3a78f"
+  can: "#8d8f90"
+  can-dark: "#4a4c4d"
+  tape: "#ebe0c6"
+  tape-ink: "#1d1a16"
+  tape-muted: "#4b443a"
+  lamp: "#e0583d"
+  screen-black: "#000000"
 typography:
   display:
+    fontFamily: "Big Shoulders Display Variable, Arial Narrow, sans-serif"
+    fontSize: "clamp(3.4rem, 8.4vw, 6rem)"
+    fontWeight: 800
+    lineHeight: 0.86
+    letterSpacing: "-0.01em"
+  reel-title:
+    fontFamily: "Big Shoulders Display Variable, Arial Narrow, sans-serif"
+    fontSize: "clamp(3rem, 7.4vw, 5.8rem)"
+    fontWeight: 800
+    lineHeight: 0.86
+  section-head:
+    fontFamily: "Big Shoulders Display Variable, Arial Narrow, sans-serif"
+    fontSize: "28px"
+    fontWeight: 800
+    lineHeight: 1
+  role-italic:
     fontFamily: "Familjen Grotesk Variable, Helvetica Neue, Arial, sans-serif"
-    fontSize: "clamp(2.75rem, 7vw, 6rem)"
-    fontWeight: 600
-    lineHeight: 0.95
-    letterSpacing: "-0.04em"
-  display-italic:
-    fontFamily: "Familjen Grotesk Variable, Helvetica Neue, Arial, sans-serif"
-    fontSize: "clamp(2.75rem, 6.4vw, 5.6rem)"
+    fontSize: "clamp(1.4rem, 2.6vw, 2rem)"
     fontWeight: 400
-    lineHeight: 0.95
-    letterSpacing: "-0.035em"
+    lineHeight: 1.25
+    letterSpacing: "-0.02em"
   headline:
     fontFamily: "Familjen Grotesk Variable, Helvetica Neue, Arial, sans-serif"
     fontSize: "clamp(1.4rem, 2.4vw, 1.9rem)"
@@ -46,190 +45,218 @@ typography:
     letterSpacing: "-0.015em"
   title:
     fontFamily: "Familjen Grotesk Variable, Helvetica Neue, Arial, sans-serif"
-    fontSize: "22px"
+    fontSize: "clamp(1.35rem, 2.2vw, 1.75rem)"
     fontWeight: 600
     lineHeight: 1.25
-    letterSpacing: "-0.015em"
+    letterSpacing: "-0.02em"
   body:
     fontFamily: "Familjen Grotesk Variable, Helvetica Neue, Arial, sans-serif"
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.6
-  label:
+  sheet:
     fontFamily: "Familjen Grotesk Variable, Helvetica Neue, Arial, sans-serif"
     fontSize: "14px"
     fontWeight: 400
-    lineHeight: 1.5
-  section-head:
-    fontFamily: "Familjen Grotesk Variable, Helvetica Neue, Arial, sans-serif"
-    fontSize: "15px"
-    fontWeight: 600
+    lineHeight: 1.4
+  booth-data:
+    fontFamily: "IBM Plex Mono, ui-monospace, monospace"
+    fontSize: "12px"
+    fontWeight: 400
+    letterSpacing: "0.04em"
+    fontFeature: "tnum"
 rounded:
   none: "0px"
+  round: "50%"
   pill: "9999px"
 spacing:
   gutter-mobile: "20px"
   gutter-desktop: "32px"
   container: "1240px"
   section-gap: "80px"
-  room-top: "96px"
-  room-bottom: "112px"
+  reel-top: "80px"
+  reel-bottom: "112px"
+  sheet-cell: "10px 14px"
 components:
-  room:
-    backgroundColor: "{colors.wall-teal}"
-    textColor: "{colors.wall-teal-ink}"
-    padding: "96px 32px 112px"
-  directory-board:
-    backgroundColor: "{colors.board-felt}"
-    textColor: "{colors.board-ink}"
+  rack:
+    backgroundColor: "{colors.booth-2}"
+    textColor: "{colors.tungsten-dim}"
     rounded: "{rounded.none}"
-    padding: "20px 28px"
-  framed-work:
-    backgroundColor: "{colors.label-card}"
+    padding: "28px 28px 24px"
+  film-can:
+    backgroundColor: "{colors.can}"
+    rounded: "{rounded.round}"
+  can-tape:
+    backgroundColor: "{colors.tape}"
+    textColor: "{colors.tape-ink}"
     rounded: "{rounded.none}"
-    padding: "14px"
-  museum-label:
-    backgroundColor: "{colors.label-card}"
-    textColor: "{colors.label-ink}"
-    typography: "{typography.label}"
+    padding: "8px 6px 7px"
+  leader-count:
+    textColor: "{colors.tungsten}"
+    rounded: "{rounded.round}"
+    size: "64px"
+  screen:
+    backgroundColor: "{colors.screen-black}"
     rounded: "{rounded.none}"
-    padding: "24px"
-    width: "340px"
+    padding: "clamp(10px, 1.6vw, 18px)"
+  booth-sheet:
+    backgroundColor: "{colors.booth-2}"
+    textColor: "{colors.tungsten}"
+    typography: "{typography.sheet}"
+    rounded: "{rounded.none}"
+    width: "300px"
   language-pill:
-    textColor: "{colors.plaster-muted}"
+    textColor: "{colors.tungsten-dim}"
     rounded: "{rounded.pill}"
     padding: "4px 12px"
   language-pill-hover:
-    textColor: "{colors.plaster-ink}"
+    textColor: "{colors.tungsten}"
 ---
 
 # Design System: Cristian Palestrini
 
 ## Overview
 
-**Creative North Star: "The Small Exhibition"**
+**Creative North Star: "The Projection Booth"**
 
-The site is a short walk through a gallery. A plaster entrance hall carries the owner's name and a near-black directory board listing the rooms. Each project is a room painted in its own wall colour, where screenshots hang as framed works beside a museum label. The visitor leaves through a plaster exit hall that holds the about text, techniques and plain contact links.
+The site is a small projection booth running three reels. The visitor enters the dark booth, reads who the owner is, and sees the rack: a panel of film cans seen from above, each with a cream tape label naming the reel. Each project is then a reel: a leader countdown counts 3-2-1, the lamp lights the screen with the project's main shot, and the projectionist's sheet beside it lists year, status and film stock with the links. A dashed changeover line hands off to the next reel; after the last one ("End of screening") the house lights stay low for about, techniques and contact links.
 
-Density is low and the pace is architectural: full-bleed coloured rooms alternate with calm plaster, and every room repeats the same anatomy (large name, room number, hung works, label). The projects are the content; plaster, frames and labels are the gallery furniture that presents them and never competes with them. One grotesk carries every voice, upright for names and italic for roles and media, the way a museum label sets a medium line.
+The booth is dark in both OS themes, on purpose: a film is watched with the lights off. The only light is tungsten cream text, the projected screens, and one red "now showing" lamp reserved for live status. Density is moderate and the pace is sequential, one reel after another, each repeating the same anatomy. The projects (their screenshots) are the content; cans, leader, screen frame and sheet are booth equipment that presents them.
 
-The world explicitly rejects the developer-portfolio default of a hero plus a grid of equal project cards.
+The world replaces the earlier exhibition world entirely and rejects the developer-portfolio default of a hero plus a grid of equal project cards.
 
 **Key Characteristics:**
-- Plaster halls (light grey by day, charcoal in dark mode) bracket full-bleed project rooms.
-- One wall colour per project, owned by the project data, never by the stylesheet.
-- Screenshots are hung works: light mat, 6px dark frame, soft spot-lit drop shadow.
-- Off-white museum labels that stay light on every wall and in both themes.
-- A single family, Familjen Grotesk, in upright and italic.
-- Square corners everywhere except the language pill.
+- One dark booth surface (#0d0c0b) everywhere, `color-scheme: dark`, no light theme.
+- Tungsten cream type; a dim tungsten for secondary text; 1px warm rules as the only dividers.
+- Aluminium film cans in a rack, labelled with cream tape at a -3deg tilt.
+- Each reel opens with a leader countdown and lights its screen once.
+- A black screen with a soft projected-light falloff holds the main shot.
+- Three families with fixed jobs: condensed display caps, a reading grotesk, a mono only for booth data.
+- Square corners everywhere except round objects (cans, leader, lamp, cue) and the language pill.
 
 ## Colors
 
-A neutral plaster gallery whose only saturated colour comes from the project walls.
+A warm near-black booth lit only by tungsten, with one red lamp for live state.
 
 ### Primary
-- **Duskhearth Deep Teal** (wall-teal): the first room's wall, with Mint Mist ink (wall-teal-ink). Also lends the text-selection colour on plaster (selection-teal, lifted to selection-teal-dark in dark mode).
-
-### Secondary
-- **RingLife Anthracite** (wall-anthracite): the second room's wall, with pale steel ink (wall-anthracite-ink).
+- **Tungsten Cream** (tungsten, #efe5d2): all primary text, headings, the countdown numeral, the selection background (inverted to booth ink), and focus outlines via currentColor.
 
 ### Tertiary
-- **Dopolavoro Brick** (wall-brick): the third room's wall, with blush ink (wall-brick-ink).
+- **Now-Showing Lamp** (lamp, #e0583d): the 8px status dot (`.lamp`) on a reel's sheet, with a 3px halo at 18%. It marks live status and nothing else.
 
 ### Neutral
-- **Plaster** (plaster): page background of entrance, exit and case-study notes in light mode. Ink (plaster-ink) for text, Muted Slate (plaster-muted) for secondary text and nav, Hairline (plaster-line) for section rules and the pill outline.
-- **Charcoal Plaster** (charcoal-plaster): the dark-mode hall, with charcoal-ink, charcoal-muted and charcoal-line in the same roles.
-- **Directory Felt** (board-felt, deepening to board-felt-dark in dark mode): the entrance board only, a value no wall uses, with board-ink text.
-- **Label Card** (label-card): mats of hung works and museum labels; label-ink and label-muted set their text. These do not change in dark mode.
-- **Frame Black** (frame): the 6px frame around every hung work.
+- **Booth Dark** (booth, #0d0c0b): page background, body, `theme-color`.
+- **Booth Panel** (booth-2, #171512): the rack panel, the projectionist's sheet, the case-study changeover band.
+- **Booth Rule** (rule, #2f2b26): every 1px border and section divider, the dashed changeover line, the language-pill outline.
+- **Dim Tungsten** (tungsten-dim, #b3a78f): secondary text (role line, intro, sheet labels, nav, media line, rack captions) and the leader ring and crosshair.
+- **Can Aluminium** (can, #8d8f90) with **Hub Steel** (can-dark, #4a4c4d): film-can discs; the groove pattern repeats #9a9c9d / #7e8081 and the rims are #a9abac and #5b5d5e insets.
+- **Tape** (tape, #ebe0c6) with **Tape Ink** (tape-ink, #1d1a16) and **Tape Pencil** (tape-muted, #4b443a): the cream label across each can.
+- **Screen Black** (screen-black, #000000): the masking around projected shots.
 
 ### Named Rules
-**The Wall Belongs To The Project Rule.** A room's colour is set per project in the project data as a bg/ink pair and applied through `--wall` / `--wall-ink`. A new project gets a new wall pair, each ink reaching at least 4.5:1 on its wall at 80% opacity, since room numbers render at that opacity.
+**The Lights Stay Off Rule.** The site is dark in light and dark OS themes alike. There is no light palette and no `prefers-color-scheme` switch.
 
-**The Rooms Keep Their Walls Rule.** Dark mode turns plaster into charcoal and darkens the board felt; walls, labels, mats and frames stay exactly as they are.
+**The One Lamp Rule.** Saturated colour appears only as the lamp, and the lamp only marks a project's live status. Links, hovers and headings never take it.
 
-**The Plaster Stays Quiet Rule.** Halls carry no saturated colour. Links on plaster are underlined in the current ink, not tinted; the teal appears there only as the selection highlight.
+**The Tungsten Link Rule.** Links are tungsten or dim tungsten and gain an underline (or switch from dim to full tungsten) on hover; they are never tinted.
 
 ## Typography
 
-**Display Font:** Familjen Grotesk Variable (with Helvetica Neue, Arial, sans-serif)
-**Body Font:** Familjen Grotesk Variable
-**Label Font:** Familjen Grotesk Variable
+**Display Font:** Big Shoulders Display Variable (with Arial Narrow, sans-serif)
+**Body Font:** Familjen Grotesk Variable (with Helvetica Neue, Arial, sans-serif)
+**Booth Data Font:** IBM Plex Mono 400 (with ui-monospace, monospace)
 
-**Character:** One self-hosted grotesk, set tight and heavy for names, relaxed and italic for roles and media. The pairing is upright against italic, never a second family.
+**Character:** Condensed extra-bold caps like booth signage and can labels, a warm grotesk for reading, and a typewriter-like mono for the numbers a projectionist would log.
 
 ### Hierarchy
-- **Display** (600, clamp(2.75rem, 7vw, 6rem), 0.95, -0.04em): the owner's name and each room's project name. The home name uses clamp(2.75rem, 6.4vw, 5.6rem); the next-room link uses clamp(2.25rem, 5vw, 4.5rem).
-- **Display Italic** (400 italic, same size as its display line, -0.035em, muted): the role line under the owner's name.
-- **Headline** (400, clamp(1.4rem, 2.4vw, 1.9rem), 1.3, -0.015em): the about lead and contact links. The case-study summary runs larger, clamp(1.5rem, 2.8vw, 2.25rem) at 1.25.
-- **Title** (600, 22px, -0.015em): label titles and board rows (board rows grow to 28px at md, -0.02em). Decision headings use clamp(1.35rem, 2.2vw, 1.75rem).
-- **Body** (400, 17px, 1.6, max 62ch): about, built lists, decisions, stack.
-- **Section Head** (600, 15px): the left-column heading of each exit-hall and case-study section.
-- **Label** (400, 14px, 1.5): museum label body; the medium is italic, followed by the stack.
+- **Display** (800, uppercase, clamp(3.4rem, 8.4vw, 6rem), 0.86, -0.01em): the owner's name. The 404 title uses clamp(3rem, 6.4vw, 5.25rem) at 0.88.
+- **Reel Title** (800, uppercase, clamp(3rem, 7.4vw, 5.8rem), 0.86): each project name; the case-study changeover uses clamp(2.5rem, 6vw, 4.75rem) at 0.9. Tape labels set the name at clamp(0.8rem, 2.2vw, 1.45rem), 0.95.
+- **Section Head** (800, uppercase, 28px, 1): left-column heads after the screening and in the case study notes.
+- **Role Italic** (400 italic, clamp(1.4rem, 2.6vw, 2rem), -0.02em, dim): the role under the name; the media line beside a reel title is 18px italic dim.
+- **Headline** (400, clamp(1.4rem, 2.4vw, 1.9rem), 1.3, -0.015em): the about lead and contact links. The case summary runs clamp(1.5rem, 2.8vw, 2.25rem) at 1.25, max 38ch.
+- **Title** (600, clamp(1.35rem, 2.2vw, 1.75rem), -0.02em): decision headings in the case study.
+- **Body** (400, 17px, 1.6, max 62ch): about, built list, decisions (dim), stack, techniques.
+- **Sheet** (400, 14px, 1.4): the projectionist's sheet rows; sheet links 15px; rack captions 13px.
+- **Booth Data** (`.booth-data`: Plex Mono 400, 12px, uppercase, 0.04em, tabular): the rack header and count, reel numbers and year on tapes (9-10px), the year cell (13px), the still caption, the changeover line.
 
 ### Named Rules
-**The Upright Names, Italic Roles Rule.** Names of people and projects are upright semibold; roles and the medium on a label are italic. Italic is never used for emphasis elsewhere.
+**The Three Jobs Rule.** Big Shoulders sets names and section heads, always uppercase and 800. Familjen sets everything read. Plex Mono appears only through `.booth-data`, for numbers and booth logging.
 
-**The One Family Rule.** Every voice comes from Familjen Grotesk. Hierarchy is made with size, weight, italic and tracking.
+**The Italic Is A Role Rule.** Italic marks roles and media lines only, never emphasis.
 
 ## Layout
 
-A centred 1240px container with 20px gutters on phones and 32px from md. The entrance is a two-column grid at lg (1.05fr / 1fr): name and intro left, directory board right; it stacks below lg. Rooms run full-bleed with the container inside (96px top, 112px bottom at md). Room works align to the bottom of a grid: three phone works (210px each, the middle one dropped 56px) or a wide work plus phone, with the label pinned right. Below lg, phone works become a horizontal snap-scroll row at 64vw (max 260px) and wide works stack.
+A centred 1240px container with 20px gutters on phones and 32px from md. The entrance is a two-column grid at lg (1fr / 1.05fr, gap 56px): name, role, intro and hint left, rack right; it stacks below lg, where the rack bleeds to the screen edges below sm. The rack is a three-column grid of cans (gap 14px, 20px at md).
 
-Exit hall and case-study notes use a 1fr / 2fr grid at lg: section head left, content right, sections 80px apart and divided by a 1px hairline with 40px above the content.
+Each reel is a full-width section with a top rule, 64px top / 96px bottom on phones and 80px / 112px from md. Anatomy: leader countdown (64px), then title and media line on one baseline, then at lg a grid of screen (minmax(0,1fr)) and a 300px sheet column, gap 44px; the still (46%, max 170px) hangs under the sheet. Phone-only screens cap at 340px. The changeover row closes the reel 64px below.
+
+After the screening and in the case-study notes, sections use a 1fr / 2fr grid at lg (gap 64px): section head left, content right, 80px apart, each divided by a 1px rule with 40px above the content.
 
 ## Elevation & Depth
 
-Depth is gallery lighting, not interface elevation. Halls and rooms are flat; only physical objects in the world (works, labels, the board) cast shadows, each a soft spot falling from above with a large negative spread so the shadow sits under the object.
+Depth comes from light, not interface elevation. The booth surface and panels are flat; physical objects cast short dark shadows, and the screen is the only thing that emits light, as a faint cream glow spilling downward.
 
 ### Shadow Vocabulary
-- **Hung work** (`box-shadow: 0 2px 4px rgb(0 0 0 / 0.25), 0 30px 40px -18px rgb(0 0 0 / 0.55)`): every framed screenshot.
-- **Museum label** (`box-shadow: 0 12px 20px -12px rgb(0 0 0 / 0.5)`): label cards.
-- **Directory board** (`box-shadow: 0 30px 40px -24px rgb(0 0 0 / 0.55)`): the entrance board, with a 1px board-ink outline at 10%.
+- **Film can** (`box-shadow: inset 0 0 0 6px #a9abac, inset 0 0 0 8px #5b5d5e, 0 18px 26px -14px rgb(0 0 0 / 0.8)`): rims plus a drop shadow; a radial sheen at 30% 25% (white 28%) sits on top.
+- **Tape label** (`box-shadow: 0 2px 3px rgb(0 0 0 / 0.35)`): the tape on each can.
+- **Screen** (`box-shadow: 0 0 0 1px #000, 0 40px 80px -40px rgb(239 229 210 / 0.16)`): projected-light spill; an inner radial vignette (transparent 55% to black 42%) darkens toward the masking.
+- **Lamp halo** (`box-shadow: 0 0 0 3px rgb(224 88 61 / 0.18)`): the status dot.
 
 ### Named Rules
-**The Spotlight Rule.** Shadows belong to objects hung on a wall and always fall downward and soft. Text, nav, sections and links never carry shadows.
+**The Only The Screen Glows Rule.** Light-coloured shadow belongs to the screen alone. Text, nav, sheet and sections carry no shadow.
 
 ## Shapes
 
-Walls, works, labels and the board are square-cornered (0px). The only round form is the language-switch pill (9999px) in the header. Borders are thin: the 6px work frame, 1px hairlines between sections, and 1px outlines on wall swatches and the board.
+Panels, the sheet, screens, tapes and stills are square (0px). Round forms are reserved for round objects: film cans, the leader ring with its crosshair and sweep, the lamp dot and the changeover cue mark (50%), plus the header language pill (9999px). Borders are 1px rules; the leader ring is 2px dim tungsten; the changeover line is 1px dashed.
 
 ## Components
 
-### Directory Board
-Near-black felt panel listing each open room. Each row is a link: a square wall swatch (36px, 44px at md) with a 40% board-ink outline, the project name in title type, a one-line description at 80% opacity, and "Room N" right-aligned. Hover underlines the name (2px) and slides the room number 6px left over 500ms on the long-tail ease. Rows are divided by board-ink hairlines at 15%. The 404 page reuses the board as wayfinding.
+### Rack
+The entrance panel, a `<nav>` on booth-2 with rule borders. Header row in booth data: "Booth · now showing" left, reel count right. Three film cans seen from above, each a link to its reel. On hover or focus the can rotates -8deg and lifts 4px over 500ms (cubic-bezier(0.16, 1, 0.3, 1)) and its caption brightens. Captions (13px dim) show from sm; on phones only the tape is visible and the name stays in an sr-only span. The 404 page reuses the rack as wayfinding.
 
-### Room
-A full-bleed section painted in the project's wall pair. The project name sits in display type with "Room N" at 15px and 80% opacity on the same baseline at the right. Text selection inverts to ink-on-wall.
+### Film Can and Tape
+Aluminium disc with concentric grooves, hub ring and rims. The tape spans 84% of the disc at -3deg: the project name in display caps (first word for names over 12 characters) above "Reel N · year" in 9-10px booth data, tape-muted.
 
-### Framed Work
-A screenshot hung as an artwork: label-card mat (14px, 10px for phones), 6px frame-black border, the hung-work shadow. With scroll-driven animation support, works settle in from 26px above with a -0.6deg tilt while their shadow tightens.
+### Leader Countdown
+A 64px circle with a 2px dim ring, a 1px crosshair at 50% opacity, a conic sweep in tungsten at 22%, and the numeral in 34px display caps. Decorative (`aria-hidden`); the reel number is read from an sr-only prefix in the title.
 
-### Museum Label
-Label-card panel, 24px padding, max 340px, label shadow. Order: project name (title), year (muted), italic medium followed by the stack, tagline (muted), then underlined action links with Phosphor arrow icons and a muted status line.
+### Screen
+Black masking with clamp(10px, 1.6vw, 18px) padding around the shot, the screen glow and inner vignette. A changeover cue (14px white radial dot) sits top right at opacity 0.
 
-### Links
-Underlined in the current ink (1px, offset 0.22em on plaster, 4px offset on labels, 6px on contact links); hover thickens the underline to 2px. Arrow icons nudge in their direction on hover (300ms). Header nav links are muted, unlined, and gain ink plus underline on hover.
+### Projectionist's Sheet
+A booth-2 box with rule borders: a definition list (7.5rem label column) for year (booth data 13px), status (with the lamp dot) and film stock (up to 8 stack items), then links separated by rules, each with a Phosphor arrow right-aligned. The read-project arrow nudges 4px right on hover over 300ms.
+
+### Changeover
+A booth-data row: "Reel change" (or "End of screening"), a 1px dashed rule, and a link to the next reel with "→". On case studies it becomes a full-width booth-2 band with the next project name in reel-title caps (2px underline offset 8px on hover, arrow sliding 8px over 500ms).
 
 ### Navigation
-A 72px header row: name left (15px semibold), section links muted at 15px right, and the language pill (13px medium, 1px hairline border, 4px 12px padding) whose border and text go to ink on hover.
+A 72px header row: name (15px semibold) left; reels, about and contact links in dim 15px that turn tungsten and underline on hover (reels and about hide below sm); then the language pill (13px medium, 1px rule border, 4px 12px) whose border and text turn tungsten on hover. A skip link appears on focus as a tungsten box with booth text. Footer: rule above, dim 14px copyright and a GitHub source link.
+
+### Links and Icons
+Body links use the default underline (1px, offset 0.22em); contact links are 6px offset and thicken to 2px on hover, with a leading icon and a trailing up-right arrow that nudges up and right over 300ms. Icons are Phosphor regular, inlined SVG, `aria-hidden`, and appear only beside links.
 
 ### Focus
-Every focusable element uses a 2px outline in currentColor, offset 4px, so focus reads on plaster, walls, labels and felt alike.
+Every focusable element uses a 2px outline in currentColor, offset 4px.
+
+### Motion: The Screening
+The one authored moment, run by an inline script in Base.astro. With JS, IntersectionObserver and `prefers-reduced-motion: no-preference`, reels below 60% of the first viewport start dark (`is-dark`: shot at brightness 0.12 and 2px blur) with the leader at 3. When 15% of a reel enters view, the leader counts 3-2-1 at 700ms per step with the sweep turning, then the reel becomes `is-lit`: the shot clears over 1.1s (cubic-bezier(0.16, 1, 0.3, 1)) and the cue flashes once (3.6s, after 2.2s). Each reel plays once. Reels already in view at load are lit at once. Without JS or with reduced motion every screen is lit and the leader reads 1. Smooth scrolling also applies only without reduced motion.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** give every new project a wall bg/ink pair in the project data and render it as a full-bleed room.
-- **Do** hang screenshots as framed works (label-card mat, 6px frame, hung-work shadow), never as bare images inside a room.
-- **Do** keep labels, mats and frames identical in light and dark mode; only plaster and the board change.
-- **Do** set roles and media in italic and names upright, all in Familjen Grotesk.
+- **Do** present every new project as a reel: leader, display-caps title with italic media line, screen, projectionist's sheet, changeover.
+- **Do** give every new project a can in the rack with a tape label, and keep the rack the entrance's wayfinding.
+- **Do** keep the whole site on booth dark in both OS themes, with tungsten type and rule dividers.
+- **Do** use the lamp only for a project's live status on the sheet.
+- **Do** set names and section heads in Big Shoulders 800 caps, reading text in Familjen, and numbers in `.booth-data` Plex Mono only.
+- **Do** keep every screen fully visible without JS and under reduced motion; the countdown and light-up are an enhancement that runs once.
 - **Do** use Phosphor regular icons inlined as SVG, only beside links.
-- **Do** keep content visible without animation; entrance and hang motion run only under `prefers-reduced-motion: no-preference`.
 
 ### Don't:
-- **Don't** lay projects out as a grid of equal cards with a hero above them.
-- **Don't** round the corners of walls, works, labels or the board; the language pill is the one round form.
-- **Don't** add saturated colour to the plaster halls; the walls carry the colour.
-- **Don't** put shadows on anything that is not an object hung in the gallery.
-- **Don't** add a second typeface.
+- **Don't** lay projects out as a grid of equal cards under a hero.
+- **Don't** add a light theme or brighten the booth surface.
+- **Don't** use the lamp red, or any other saturated colour, for links, hovers or decoration.
+- **Don't** put Plex Mono on running text or Big Shoulders on body copy.
+- **Don't** round panels, screens, sheets or tapes; round shapes belong to round objects and the language pill.
+- **Don't** give text or panels a glow; only the screen spills light.
+- **Don't** replay the countdown or hide content behind it.

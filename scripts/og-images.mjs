@@ -22,7 +22,8 @@ try {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, reducedMotion: 'reduce' });
   await page.goto(process.env.OG_BASE ?? 'http://localhost:4321/', { waitUntil: 'networkidle' });
-  await page.addStyleTag({ content: 'header,footer,main>section:not(:first-of-type){display:none!important} main>section:first-of-type{min-height:630px;padding-block:56px!important}' });
+  // Keep only the entrance (name and booth rack), vertically centred in the 1200x630 frame.
+  await page.addStyleTag({ content: 'header,footer,main>*:not(:first-child){display:none!important} main>:first-child{min-height:630px;padding-block:56px!important}' });
   await page.screenshot({ path: 'public/og/home.jpg' });
   await browser.close();
   console.log('og home');

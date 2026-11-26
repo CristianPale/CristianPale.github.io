@@ -55,24 +55,23 @@ const shells = (bilingualShell ? [lang, otherLang] : [lang]).map((l) => ({
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:locale" content={lang === 'it' ? 'it_IT' : 'en_US'} />
-    <meta name="theme-color" content="#e8e9e7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#18191b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0d0c0b" />
   </head>
-  <body class="min-h-[100dvh] bg-bg font-sans text-fg">
-    <a href="#main" class="sr-only z-30 bg-fg px-4 py-2 text-sm font-medium text-bg focus:not-sr-only focus:fixed focus:left-4 focus:top-3">{t(lang, 'nav.skip')}</a>
+  <body class="min-h-[100dvh] bg-booth font-sans text-tungsten">
+    <a href="#main" class="sr-only z-30 bg-tungsten px-4 py-2 text-sm font-medium text-booth focus:not-sr-only focus:fixed focus:left-4 focus:top-3">{t(lang, 'nav.skip')}</a>
     {shells.map((sh) => (
       <header class="relative z-10" data-shell={sh.lang} lang={sh.lang} hidden={sh.hidden}>
         <nav class="mx-auto flex h-[4.5rem] max-w-[1240px] items-center justify-between gap-6 px-5 md:px-8">
           <a href={sh.home} class="text-[15px] font-semibold tracking-[-0.01em] no-underline hover:underline">{site.name}</a>
-          <div class="flex items-center gap-5 text-[15px] text-muted md:gap-7">
-            <a href={`${sh.home}#${sh.anchor.rooms}`} class="hidden no-underline hover:text-fg hover:underline sm:inline">{t(sh.lang, 'nav.projects')}</a>
-            <a href={`${sh.home}#${sh.anchor.about}`} class="hidden no-underline hover:text-fg hover:underline sm:inline">{t(sh.lang, 'nav.about')}</a>
-            <a href={`${sh.home}#${sh.anchor.contact}`} class="no-underline hover:text-fg hover:underline">{t(sh.lang, 'nav.contact')}</a>
+          <div class="flex items-center gap-5 text-[15px] text-tungsten-dim md:gap-7">
+            <a href={`${sh.home}#${sh.anchor.reels}`} class="hidden no-underline hover:text-tungsten hover:underline sm:inline">{t(sh.lang, 'nav.projects')}</a>
+            <a href={`${sh.home}#${sh.anchor.about}`} class="hidden no-underline hover:text-tungsten hover:underline sm:inline">{t(sh.lang, 'nav.about')}</a>
+            <a href={`${sh.home}#${sh.anchor.contact}`} class="no-underline hover:text-tungsten hover:underline">{t(sh.lang, 'nav.contact')}</a>
             <a
               href={sh.altUrl}
               hreflang={sh.other}
               lang={sh.other}
-              class="rounded-full border border-line px-3 py-1 text-[13px] font-medium no-underline hover:border-fg hover:text-fg"
+              class="rounded-full border border-rule px-3 py-1 text-[13px] font-medium no-underline hover:border-tungsten hover:text-tungsten"
               aria-label={`${t(sh.lang, 'lang.switchShort')}, ${t(sh.lang, 'lang.switch')}`}
             >{t(sh.lang, 'lang.switchShort')}</a>
           </div>
@@ -85,15 +84,58 @@ const shells = (bilingualShell ? [lang, otherLang] : [lang]).map((l) => ({
     </main>
 
     {shells.map((sh) => (
-      <footer class="border-t border-line" data-shell={sh.lang} lang={sh.lang} hidden={sh.hidden}>
-        <div class="mx-auto flex max-w-[1240px] flex-col gap-3 px-5 py-10 text-sm text-muted md:flex-row md:items-center md:justify-between md:px-8">
+      <footer class="border-t border-rule" data-shell={sh.lang} lang={sh.lang} hidden={sh.hidden}>
+        <div class="mx-auto flex max-w-[1240px] flex-col gap-3 px-5 py-10 text-sm text-tungsten-dim md:flex-row md:items-center md:justify-between md:px-8">
           <p>© {new Date().getFullYear()} {site.name}</p>
-          <a href={`${site.githubUrl}/${site.githubUser}.github.io`} class="inline-flex items-center gap-2 no-underline hover:text-fg hover:underline">
+          <a href={`${site.githubUrl}/${site.githubUser}.github.io`} class="inline-flex items-center gap-2 no-underline hover:text-tungsten hover:underline">
             <Icon name="github" />
             {t(sh.lang, 'footer.source')}
           </a>
         </div>
       </footer>
     ))}
+    <script is:inline>
+      // The one authored moment: when a reel scrolls into view its leader counts 3-2-1, then the lamp
+      // lights the screen. Without JS, or with reduced motion, every screen is simply lit.
+      (() => {
+        const reels = [...document.querySelectorAll('.reel')];
+        if (!reels.length || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+        document.documentElement.classList.add('js');
+        const vh = innerHeight;
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            io.unobserve(e.target);
+            const reel = e.target;
+            const num = reel.querySelector('.count-num');
+            const sweep = reel.querySelector('.sweep');
+            const t0 = performance.now();
+            const tick = (t) => {
+              const p = (t - t0) / 700;
+              const step = Math.floor(p);
+              if (step < 3) {
+                num.textContent = String(3 - step);
+                sweep.style.setProperty('--sweep', `${(p % 1) * 360}deg`);
+                requestAnimationFrame(tick);
+              } else {
+                num.textContent = '1';
+                sweep.style.setProperty('--sweep', '0deg');
+                reel.classList.replace('is-dark', 'is-lit');
+              }
+            };
+            requestAnimationFrame(tick);
+          }
+        }, { threshold: 0.15 });
+        for (const reel of reels) {
+          // A reel already on screen at load (a case study) is lit straight away; the rest wait dark.
+          if (reel.getBoundingClientRect().top < vh * 0.6) reel.classList.add('is-lit');
+          else {
+            reel.classList.add('is-dark');
+            reel.querySelector('.count-num').textContent = '3';
+            io.observe(reel);
+          }
+        }
+      })();
+    </script>
   </body>
 </html>

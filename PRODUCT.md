@@ -28,7 +28,7 @@ Every project shown is finished and used by real people, and each case study exp
 
 ## Capabilities and Constraints
 
-- Stack: Astro 7, Tailwind CSS 4, self-hosted Familjen Grotesk, Phosphor icons. No client framework.
+- Stack: Astro 7, Tailwind CSS 4, self-hosted Familjen Grotesk, Big Shoulders Display and IBM Plex Mono, Phosphor icons. No client framework.
 - Content lives in `src/data/projects.ts` (bilingual, with a `visible` flag per project) and `src/i18n/ui.ts`.
 - Routes are fixed: `/`, `/en/`, `/progetti/<slug>/`, `/en/projects/<slug>/`, `/404`.
 - Projects: Duskhearth (asynchronous RPG app with an AI narrator, private beta, private repo, site duskhearth.app), RingLife (self-hosted health dashboard, open source), Dopolavoro AtacCotral (football league website, private repo, live site). CoachBoard is in the data but hidden until it goes open source.
@@ -37,9 +37,9 @@ Every project shown is finished and used by real people, and each case study exp
 
 ## Evidence on Hand
 
-- Screenshots: `src/assets/projects/` (Duskhearth: app screens in the new "Focolare" design from `frontend/assets/store/shots-next/` in the Duskhearth repo, status bar cropped, plus the marketing site. That set is still incomplete: add the remaining screens (character, combat, rolls, diary, Italian story) as they land; Dopolavoro desktop and mobile; RingLife logo banner only).
+- Screenshots: `src/assets/projects/` (Duskhearth: app screens in the new "Focolare" design from `frontend/assets/store/shots-next/` in the Duskhearth repo, status bar cropped, plus the marketing site. That set is still incomplete: add the remaining screens (character, combat, rolls, diary, Italian story) as they land; Dopolavoro desktop and mobile; RingLife: logo banner plus two Italian app screens, Today and Settings, sent by the owner).
 - Case study facts come from each project's README and CLAUDE.md.
-- Missing and not to be invented: RingLife app screenshots, any usage numbers or testimonials.
+- Missing and not to be invented: English RingLife screens, any usage numbers or testimonials.
 
 ## Product Principles
 

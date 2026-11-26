@@ -6,6 +6,8 @@ import dhStoryEn from '../assets/projects/duskhearth/story-en.webp';
 import dhPaceEn from '../assets/projects/duskhearth/pace-en.webp';
 import dhPaceIt from '../assets/projects/duskhearth/pace-it.webp';
 import rlCover from '../assets/projects/ringlife/cover.png';
+import rlToday from '../assets/projects/ringlife/today-it.webp';
+import rlSettings from '../assets/projects/ringlife/settings-it.webp';
 import dlHome from '../assets/projects/dopolavoro/home.png';
 import dlStandings from '../assets/projects/dopolavoro/classifica.png';
 import dlHomeMobile from '../assets/projects/dopolavoro/home-mobile.png';
@@ -19,9 +21,9 @@ export interface Shot {
 
 export interface ProjectText {
   tagline: string;
-  /** One line for the entrance directory board. */
+  /** One line under the project's film can in the booth rack. */
   line: string;
-  /** Museum-label "medium": what kind of object this is. */
+  /** What kind of object this is (app, website...), shown in italic beside the reel title. */
   medium: string;
   summary: string;
   status: string;
@@ -37,12 +39,10 @@ export interface Project {
   name: string;
   /**
    * false = the project is ready in the data but not published:
-   * no card on the home page and no case study page.
+   * no reel on the home page and no case study page.
    */
   visible: boolean;
   year: string;
-  /** Wall colour of the project's room, and the text colour that reads on it. */
-  wall: { bg: string; ink: string };
   stack: string[];
   siteUrl?: string;
   repoUrl?: string;
@@ -57,7 +57,6 @@ export const projects: Project[] = [
     name: 'Duskhearth',
     visible: true,
     year: '2026',
-    wall: { bg: '#1d4743', ink: '#e3efec' },
     stack: [
       'Java 21',
       'Spring Boot 4',
@@ -153,7 +152,6 @@ export const projects: Project[] = [
     name: 'RingLife',
     visible: true,
     year: '2026',
-    wall: { bg: '#2b2d31', ink: '#e7e8ea' },
     stack: [
       'Java 25',
       'Spring Boot',
@@ -195,7 +193,10 @@ export const projects: Project[] = [
           },
         ],
         cover: { src: rlCover, alt: 'Logo di RingLife', kind: 'wide' },
-        gallery: [],
+        gallery: [
+          { src: rlToday, alt: 'Schermata Oggi: il recupero su 100 dentro il quadrante delle 24 ore, con sonno e caffeina', kind: 'phone' },
+          { src: rlSettings, alt: 'Impostazioni: l’anello collegato, firmware, batteria e le sezioni dell’app', kind: 'phone' },
+        ],
       },
       en: {
         tagline: 'Self-hosted health dashboard for a 30 € smart ring.',
@@ -222,7 +223,10 @@ export const projects: Project[] = [
           },
         ],
         cover: { src: rlCover, alt: 'RingLife logo', kind: 'wide' },
-        gallery: [],
+        gallery: [
+          { src: rlToday, alt: 'Today screen (Italian interface): recovery out of 100 inside the 24-hour dial, with sleep and caffeine', kind: 'phone' },
+          { src: rlSettings, alt: 'Settings (Italian interface): the connected ring, firmware, battery and the app sections', kind: 'phone' },
+        ],
       },
     },
   },
@@ -231,7 +235,6 @@ export const projects: Project[] = [
     name: 'Dopolavoro AtacCotral',
     visible: true,
     year: '2026',
-    wall: { bg: '#8a3427', ink: '#f7e6e2' },
     stack: ['Angular 22', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Cloudflare', 'Vitest', 'GitHub Actions'],
     siteUrl: 'https://dopolavoro-ataccotral.cristian-palestrini.workers.dev/',
     repoPrivate: true,
@@ -305,7 +308,6 @@ export const projects: Project[] = [
     name: 'CoachBoard',
     visible: false,
     year: '2026',
-    wall: { bg: '#5c4d14', ink: '#f4edd3' },
     stack: ['TypeScript', 'Node.js', 'Express', 'React', 'Tailwind CSS', 'Vite', 'Gemini API', 'Claude API', 'docxtemplater'],
     text: {
       it: {
@@ -358,15 +360,19 @@ export const projects: Project[] = [
 
 export const visibleProjects = projects.filter((p) => p.visible);
 
-/** The works hung in a project's room: up to three phone screens, otherwise the wide cover plus one phone. */
-export function roomWorks(text: ProjectText): Shot[] {
-  const phones = text.gallery.filter((s) => s.kind === 'phone');
-  if (phones.length >= 2) return phones.slice(0, 3);
-  return [text.cover, ...phones.slice(0, 1)].filter((s): s is Shot => Boolean(s));
+/**
+ * What a reel projects: the wide cover on the screen (or the first wide shot, or a phone when that is all
+ * there is), plus one phone still beside the booth sheet when the screen is not already a phone.
+ */
+export function reelWorks(text: ProjectText): { screen?: Shot; still?: Shot } {
+  const all = [text.cover, ...text.gallery].filter((s): s is Shot => Boolean(s));
+  const screen = all.find((s) => s.kind === 'wide') ?? all[0];
+  const still = all.find((s) => s.kind === 'phone' && s !== screen);
+  return { screen, still };
 }
 
 /** Every other screenshot of the project, shown further down its case study. */
 export function otherWorks(text: ProjectText): Shot[] {
-  const hung = new Set(roomWorks(text));
-  return [text.cover, ...text.gallery].filter((s): s is Shot => Boolean(s) && !hung.has(s as Shot));
+  const { screen, still } = reelWorks(text);
+  return [text.cover, ...text.gallery].filter((s): s is Shot => Boolean(s) && s !== screen && s !== still);
 }

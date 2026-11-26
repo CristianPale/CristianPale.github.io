@@ -1,0 +1,109 @@
+---
+// One project as a reel: leader countdown, the lit screen, and the projectionist's sheet.
+import Shot from './Shot.astro';
+import Icon from './Icon.astro';
+import { t, projectUrl, type Lang } from '../i18n/ui';
+import { reelWorks, visibleProjects, type Project } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+  project: Project;
+  number: number;
+  /** On the home page the sheet links to the case study and the reel ends with a changeover; not on the case study. */
+  showEnter?: boolean;
+  headingLevel?: 'h1' | 'h2';
+}
+
+const { lang, project, number, showEnter = true, headingLevel = 'h2' } = Astro.props;
+const text = project.text[lang];
+const Heading = headingLevel;
+const total = visibleProjects.length;
+const next = visibleProjects[number];
+// Changeover rows and tape labels use one short word for long names.
+const shortName = (name: string) => (name.length > 12 ? name.split(' ')[0] : name);
+
+const { screen, still } = reelWorks(text);
+const id = `${t(lang, 'reel.number').toLowerCase()}-${project.slug}`;
+// Short domains read well as the link text; long ones fall back to a plain label.
+const host = project.siteUrl ? new URL(project.siteUrl).hostname.replace(/^www\./, '') : '';
+const siteLabel = host.length <= 20 ? host : t(lang, 'projects.site');
+const status = `${text.status}${project.repoPrivate && !project.repoUrl ? `, ${t(lang, 'projects.repoPrivate').toLowerCase()}` : ''}`;
+---
+
+<section id={id} class="reel scroll-mt-4 border-t border-rule" aria-labelledby={`${id}-title`}>
+  <div class="mx-auto max-w-[1240px] px-5 pb-24 pt-16 md:px-8 md:pb-28 md:pt-20">
+    <div class="flex items-center text-tungsten-dim">
+      <span class="count size-16 shrink-0" aria-hidden="true">
+        <span class="sweep"></span>
+        <span class="count-num relative font-display text-[34px] font-extrabold text-tungsten">1</span>
+      </span>
+    </div>
+
+    <div class="mt-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+      <Heading id={`${id}-title`} class="font-display text-[clamp(3rem,7.4vw,5.8rem)] font-extrabold uppercase leading-[0.86]"><span class="sr-only">{t(lang, 'reel.number')} {number} {t(lang, 'reel.of')} {total}: </span>{project.name}</Heading>
+      <p class="text-[18px] italic text-tungsten-dim">{text.medium}</p>
+    </div>
+
+    <div class="mt-9 grid gap-9 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start lg:gap-11">
+      {screen && (
+        <div class:list={['screen', screen.kind === 'phone' && 'max-w-[340px]']}>
+          <span class="cue" aria-hidden="true"></span>
+          <Shot shot={screen} sizes={screen.kind === 'phone' ? '340px' : '(min-width: 1240px) 860px, (min-width: 1024px) 70vw, 100vw'} />
+        </div>
+      )}
+
+      <div>
+        <div class="border border-rule bg-booth-2">
+          <dl class="grid grid-cols-[7.5rem_1fr] text-[14px] leading-[1.4]">
+            <dt class="border-b border-r border-rule px-3.5 py-2.5 text-tungsten-dim">{t(lang, 'case.year')}</dt>
+            <dd class="booth-data border-b border-rule px-3.5 py-2.5 text-[13px]">{project.year}</dd>
+            <dt class="border-b border-r border-rule px-3.5 py-2.5 text-tungsten-dim">{t(lang, 'case.status')}</dt>
+            <dd class="lamp flex gap-2 border-b border-rule px-3.5 py-2.5">{status}</dd>
+            <dt class="border-b border-r border-rule px-3.5 py-2.5 text-tungsten-dim">{t(lang, 'reel.stock')}</dt>
+            <dd class="border-b border-rule px-3.5 py-2.5">{project.stack.slice(0, 8).join(', ')}</dd>
+          </dl>
+          <div class="flex flex-col gap-2.5 px-3.5 pb-4 pt-4 text-[15px]">
+            {showEnter && (
+              <a href={projectUrl(lang, project.slug)} class="group flex justify-between gap-3 border-b border-rule pb-2.5 no-underline hover:underline">
+                {t(lang, 'reel.enter')}
+                <Icon name="arrow-right" class="size-4 shrink-0 self-center transition-transform duration-300 group-hover:translate-x-1" />
+              </a>
+            )}
+            {project.siteUrl && (
+              <a href={project.siteUrl} class="flex justify-between gap-3 border-b border-rule pb-2.5 no-underline hover:underline">
+                {siteLabel}
+                <Icon name="arrow-up-right" class="size-4 shrink-0 self-center" />
+              </a>
+            )}
+            {project.repoUrl && (
+              <a href={project.repoUrl} class="flex justify-between gap-3 border-b border-rule pb-2.5 no-underline hover:underline">
+                {t(lang, 'projects.repo')}
+                <Icon name="arrow-up-right" class="size-4 shrink-0 self-center" />
+              </a>
+            )}
+          </div>
+        </div>
+
+        {still && (
+          <figure class="mt-6 w-[46%] max-w-[170px]">
+            <Shot shot={still} sizes="170px" class="border border-rule" />
+            <figcaption class="booth-data mt-2 text-tungsten-dim">{t(lang, 'reel.still')}</figcaption>
+          </figure>
+        )}
+      </div>
+    </div>
+
+    {showEnter && (
+      <div class="booth-data mt-16 flex items-center gap-4 text-tungsten-dim">
+        <span class="whitespace-nowrap">{next ? t(lang, 'reel.change') : t(lang, 'reel.end')}</span>
+        <hr class="flex-1 border-0 border-t border-dashed border-rule" />
+        {next && (
+          <a href={`#${t(lang, 'reel.number').toLowerCase()}-${next.slug}`} class="whitespace-nowrap no-underline hover:text-tungsten hover:underline">
+            {t(lang, 'reel.number')} {number + 1} · {shortName(next.name)}
+            <span aria-hidden="true"> →</span>
+          </a>
+        )}
+      </div>
+    )}
+  </div>
+</section>

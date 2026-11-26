@@ -1,9 +1,9 @@
 ---
-// GitHub Pages serves this for every unknown path: a closed room on the plaster, with the directory board as wayfinding.
+// GitHub Pages serves this for every unknown path: a reel that is not on the programme, with the booth rack as wayfinding.
 // Both languages are rendered, header and footer included; a tiny script shows the English ones for paths
 // under /en/ (Italian is the no-JS default).
 import Base from '../layouts/Base.astro';
-import Board from '../components/Board.astro';
+import Rack from '../components/Rack.astro';
 import { t, type Lang } from '../i18n/ui';
 
 const langs: Lang[] = ['it', 'en'];
@@ -13,10 +13,10 @@ const langs: Lang[] = ['it', 'en'];
   {langs.map((lang) => (
     <div data-lang={lang} lang={lang} hidden={lang === 'en'} class="mx-auto grid max-w-[1240px] items-center gap-12 px-5 pb-28 pt-10 md:px-8 md:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
       <div>
-        <h1 class="text-[clamp(2.5rem,5.6vw,4.75rem)] font-semibold leading-[0.95] tracking-[-0.04em]">{t(lang, 'notFound.title')}</h1>
-        <p class="mt-6 max-w-[40ch] text-[19px] leading-[1.5] text-muted">{t(lang, 'notFound.text')}</p>
+        <h1 class="font-display text-[clamp(3rem,6.4vw,5.25rem)] font-extrabold uppercase leading-[0.88]">{t(lang, 'notFound.title')}</h1>
+        <p class="mt-6 max-w-[40ch] text-[19px] leading-[1.5] text-tungsten-dim">{t(lang, 'notFound.text')}</p>
       </div>
-      <Board lang={lang} samePage={false} id={`rooms-${lang}`} />
+      <Rack lang={lang} samePage={false} id={`reels-${lang}`} />
     </div>
   ))}
   <script is:inline>

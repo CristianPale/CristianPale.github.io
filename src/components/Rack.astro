@@ -1,0 +1,48 @@
+---
+// The booth rack at the entrance: one film can per project, seen from above. Each can links to its reel.
+import { t, homeUrl, type Lang } from '../i18n/ui';
+import { visibleProjects } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+  /** true on the home page (same-page anchors); false elsewhere (links back to the home page). */
+  samePage?: boolean;
+  id?: string;
+  class?: string;
+}
+
+const { lang, samePage = true, id, class: className = '' } = Astro.props;
+const reelHref = (slug: string) => `${samePage ? '' : homeUrl(lang)}#${t(lang, 'reel.number').toLowerCase()}-${slug}`;
+const titleId = `${id ?? 'rack'}-title`;
+// The tape label has room for one short word; long names keep their first word.
+const tapeName = (name: string) => (name.length > 12 ? name.split(' ')[0] : name);
+---
+
+<nav
+  id={id}
+  aria-labelledby={titleId}
+  class:list={['scroll-mt-6 -mx-5 border-y border-rule bg-booth-2 px-5 pb-6 pt-7 sm:mx-0 sm:border-x md:px-7', className]}
+>
+  <div class="booth-data mb-6 flex justify-between gap-4 text-tungsten-dim">
+    <h2 id={titleId}>{t(lang, 'rack.title')}</h2>
+    <span>{visibleProjects.length} {t(lang, 'rack.count')}</span>
+  </div>
+  <ol class="grid grid-cols-3 gap-3.5 md:gap-5">
+    {visibleProjects.map((project, i) => (
+      <li>
+        <a href={reelHref(project.slug)} class="can group block text-center no-underline">
+          <span class="can-disc block">
+            <span class="can-tape block px-1.5 pb-[7px] pt-2">
+              <span class="block font-display text-[clamp(0.8rem,2.2vw,1.45rem)] font-extrabold uppercase leading-[0.95]">{tapeName(project.name)}</span>
+              <span class="booth-data mt-1 block whitespace-nowrap text-[9px] text-tape-muted md:text-[10px]">{t(lang, 'reel.short')} {i + 1} · {project.year}</span>
+            </span>
+          </span>
+          <span class="mt-3.5 hidden text-[13px] leading-[1.35] text-tungsten-dim group-hover:text-tungsten sm:block">
+            <span class="sr-only">{project.name}: </span>{project.text[lang].line}
+          </span>
+          <span class="sr-only sm:hidden">{project.name}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>

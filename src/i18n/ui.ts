@@ -6,7 +6,7 @@ export const ui = {
     'meta.title': 'Cristian Palestrini, sviluppatore full-stack',
     'meta.description':
       'Portfolio di Cristian Palestrini: app web e mobile con Spring Boot, Angular, Ionic e modelli linguistici.',
-    'nav.projects': 'Sale',
+    'nav.projects': 'Bobine',
     'nav.skills': 'Competenze',
     'nav.about': 'Chi sono',
     'nav.contact': 'Contatti',
@@ -17,15 +17,18 @@ export const ui = {
     'hero.role': 'Sviluppatore full‑stack',
     'hero.subtitle':
       'Progetti personali che costruisco e mantengo, con le scelte tecniche dietro ciascuno.',
-    'hero.hint': 'Entra in una sala o scorri per visitarle in ordine.',
-    'board.title': 'Sale',
-    'room.number': 'Sala',
-    'room.enter': 'Entra nella sala',
-    'room.next': 'Sala successiva',
+    'hero.hint': 'Scegli una bobina, o scorri per proiettarle in ordine.',
+    'rack.title': 'Cabina · in programma',
+    'rack.count': 'bobine',
+    'reel.number': 'Bobina',
+    'reel.of': 'di',
+    'reel.short': 'Bob.',
+    'reel.enter': 'Leggi il progetto',
+    'reel.change': 'Cambio bobina',
+    'reel.end': 'Fine proiezione',
+    'reel.stock': 'Pellicola',
+    'reel.still': 'Fotogramma',
     'exit.techniques': 'Tecniche',
-    'hero.ctaProjects': 'Vedi i progetti',
-    'hero.visualAlt':
-      'Schermate di Duskhearth sul telefono e del sito Dopolavoro AtacCotral su desktop',
     'projects.title': 'Progetti',
     'projects.intro': 'Prodotti finiti, usati da persone vere.',
     'projects.caseStudy': 'Leggi il progetto',
@@ -43,7 +46,7 @@ export const ui = {
     'contact.title': 'Contatti',
     'contact.email': 'Email',
     'contact.cv': 'Scarica il CV',
-    'case.back': 'Tutte le sale',
+    'case.back': 'Tutte le bobine',
     'case.built': 'Cosa ho costruito',
     'case.decisions': 'Scelte tecniche',
     'case.stack': 'Stack',
@@ -53,15 +56,15 @@ export const ui = {
     'case.gallery': 'Schermate',
     'case.next': 'Progetto successivo',
     'footer.source': 'Codice di questo sito',
-    'notFound.title': 'Questa sala non esiste',
-    'notFound.text': 'L’indirizzo non porta da nessuna parte (errore 404). Le sale aperte sono queste.',
+    'notFound.title': 'Questa bobina non esiste',
+    'notFound.text': 'L’indirizzo non porta da nessuna parte (errore 404). In programma ci sono queste.',
     'notFound.home': 'Torna alla home',
   },
   en: {
     'meta.title': 'Cristian Palestrini, full-stack developer',
     'meta.description':
       'Portfolio of Cristian Palestrini: web and mobile apps built with Spring Boot, Angular, Ionic and language models.',
-    'nav.projects': 'Rooms',
+    'nav.projects': 'Reels',
     'nav.skills': 'Skills',
     'nav.about': 'About',
     'nav.contact': 'Contact',
@@ -72,15 +75,18 @@ export const ui = {
     'hero.role': 'Full‑stack developer',
     'hero.subtitle':
       'Personal projects I build and maintain, with the technical decisions behind each one.',
-    'hero.hint': 'Step into a room, or scroll to walk through them in order.',
-    'board.title': 'Rooms',
-    'room.number': 'Room',
-    'room.enter': 'Enter the room',
-    'room.next': 'Next room',
+    'hero.hint': 'Pick a reel, or scroll to screen them in order.',
+    'rack.title': 'Booth · now showing',
+    'rack.count': 'reels',
+    'reel.number': 'Reel',
+    'reel.of': 'of',
+    'reel.short': 'Reel',
+    'reel.enter': 'Read the project',
+    'reel.change': 'Reel change',
+    'reel.end': 'End of screening',
+    'reel.stock': 'Film stock',
+    'reel.still': 'Still',
     'exit.techniques': 'Techniques',
-    'hero.ctaProjects': 'See the projects',
-    'hero.visualAlt':
-      'Duskhearth screens on a phone and the Dopolavoro AtacCotral website on desktop',
     'projects.title': 'Projects',
     'projects.intro': 'Finished products that real people use.',
     'projects.caseStudy': 'Read the case study',
@@ -98,7 +104,7 @@ export const ui = {
     'contact.title': 'Contact',
     'contact.email': 'Email',
     'contact.cv': 'Download the CV',
-    'case.back': 'All rooms',
+    'case.back': 'All reels',
     'case.built': 'What I built',
     'case.decisions': 'Technical decisions',
     'case.stack': 'Stack',
@@ -108,8 +114,8 @@ export const ui = {
     'case.gallery': 'Screens',
     'case.next': 'Next project',
     'footer.source': 'Source of this site',
-    'notFound.title': 'This room does not exist',
-    'notFound.text': 'This address leads nowhere (error 404). These are the open rooms.',
+    'notFound.title': 'This reel does not exist',
+    'notFound.text': 'This address leads nowhere (error 404). This is what is showing.',
     'notFound.home': 'Back to the home page',
   },
 } as const;
@@ -126,8 +132,8 @@ export function homeUrl(lang: Lang): string {
 
 export function anchors(lang: Lang) {
   return lang === 'it'
-    ? { rooms: 'sale', about: 'chi-sono', contact: 'contatti' }
-    : { rooms: 'rooms', about: 'about', contact: 'contact' };
+    ? { reels: 'bobine', about: 'chi-sono', contact: 'contatti' }
+    : { reels: 'reels', about: 'about', contact: 'contact' };
 }
 
 export function projectUrl(lang: Lang, slug: string): string {
