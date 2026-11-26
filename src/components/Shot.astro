@@ -7,18 +7,28 @@ interface Props {
   sizes: string;
   class?: string;
   loading?: 'eager' | 'lazy';
+  /** Hang the screenshot as a framed work (mat + frame). */
+  framed?: boolean;
 }
 
-const { shot, sizes, class: className = '', loading = 'lazy' } = Astro.props;
+const { shot, sizes, class: className = '', loading = 'lazy', framed = false } = Astro.props;
 const widths = shot.kind === 'phone' ? [240, 360, 480, 640] : [480, 800, 1200, 1600, 2000];
+const image = {
+  src: shot.src,
+  alt: shot.alt,
+  widths: widths.filter((w) => w <= shot.src.width),
+  sizes,
+  loading,
+  decoding: 'async' as const,
+};
 ---
 
-<Image
-  src={shot.src}
-  alt={shot.alt}
-  widths={widths.filter((w) => w <= shot.src.width)}
-  sizes={sizes}
-  loading={loading}
-  decoding="async"
-  class:list={['block h-auto w-full border border-line bg-surface shot-shadow', shot.kind === 'phone' ? 'rounded-[20px]' : 'rounded-xl', className]}
-/>
+{
+  framed ? (
+    <figure class:list={['work m-0', shot.kind === 'phone' && 'is-phone', className]}>
+      <Image {...image} class="block h-auto w-full" />
+    </figure>
+  ) : (
+    <Image {...image} class:list={['block h-auto w-full', className]} />
+  )
+}

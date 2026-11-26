@@ -24,6 +24,10 @@ export interface Shot {
 
 export interface ProjectText {
   tagline: string;
+  /** One line for the entrance directory board. */
+  line: string;
+  /** Museum-label "medium": what kind of object this is. */
+  medium: string;
   summary: string;
   status: string;
   built: string[];
@@ -42,6 +46,8 @@ export interface Project {
    */
   visible: boolean;
   year: string;
+  /** Wall colour of the project's room, and the text colour that reads on it. */
+  wall: { bg: string; ink: string };
   stack: string[];
   siteUrl?: string;
   repoUrl?: string;
@@ -56,6 +62,7 @@ export const projects: Project[] = [
     name: 'Duskhearth',
     visible: true,
     year: '2026',
+    wall: { bg: '#1d4743', ink: '#e3efec' },
     stack: [
       'Java 21',
       'Spring Boot 4',
@@ -77,6 +84,8 @@ export const projects: Project[] = [
     text: {
       it: {
         tagline: 'Gioco di ruolo asincrono con un narratore AI, per iOS e Android.',
+        line: 'Gioco di ruolo con un narratore AI, per iOS e Android',
+        medium: 'App iOS e Android',
         summary:
           'Ogni giocatore scrive la sua mossa quando ha tempo. Quando tutto il gruppo ha agito, il Narratore (Claude) racconta cosa succede. Le campagne vanno avanti al ritmo del gruppo, senza serate da organizzare.',
         status: 'Beta privata (TestFlight e APK)',
@@ -112,6 +121,8 @@ export const projects: Project[] = [
       },
       en: {
         tagline: 'Asynchronous role-playing game with an AI narrator, for iOS and Android.',
+        line: 'Role-playing game with an AI narrator, for iOS and Android',
+        medium: 'iOS and Android app',
         summary:
           'Each player writes their move when they have time. Once the whole party has acted, the Narrator (Claude) tells what happens. Campaigns move at the group’s pace, with no game nights to schedule.',
         status: 'Private beta (TestFlight and APK)',
@@ -152,6 +163,7 @@ export const projects: Project[] = [
     name: 'RingLife',
     visible: true,
     year: '2026',
+    wall: { bg: '#2b2d31', ink: '#e7e8ea' },
     stack: [
       'Java 25',
       'Spring Boot',
@@ -170,6 +182,8 @@ export const projects: Project[] = [
     text: {
       it: {
         tagline: 'Dashboard della salute self-hosted per un anello smart da 30 €.',
+        line: 'Dashboard della salute self-hosted per un anello smart',
+        medium: 'App e server per Home Assistant',
         summary:
           'Un’app legge l’anello Colmi R09 via Bluetooth e manda i dati a un server che gira come app di Home Assistant. Nessun cloud: i dati sulla salute restano in casa.',
         status: 'Open source, Apache 2.0',
@@ -195,6 +209,8 @@ export const projects: Project[] = [
       },
       en: {
         tagline: 'Self-hosted health dashboard for a 30 € smart ring.',
+        line: 'Self-hosted health dashboard for a smart ring',
+        medium: 'App and Home Assistant server',
         summary:
           'An app reads the Colmi R09 ring over Bluetooth and sends the data to a server that runs as a Home Assistant app. No cloud: health data stays at home.',
         status: 'Open source, Apache 2.0',
@@ -225,12 +241,15 @@ export const projects: Project[] = [
     name: 'Dopolavoro AtacCotral',
     visible: true,
     year: '2026',
+    wall: { bg: '#8a3427', ink: '#f7e6e2' },
     stack: ['Angular 22', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Cloudflare', 'Vitest', 'GitHub Actions'],
     siteUrl: 'https://dopolavoro-ataccotral.cristian-palestrini.workers.dev/',
     repoPrivate: true,
     text: {
       it: {
         tagline: 'Il sito del campionato amatoriale di calcio a 8 Dopolavoro AtacCotral.',
+        line: 'Sito di un campionato amatoriale di calcio a 8',
+        medium: 'Sito web',
         summary:
           'Classifica, calendario, marcatori e fase finale per sei squadre, con un’area admin per inserire risultati ed eventi. Costo di gestione: zero.',
         status: 'Online, stagione 2026/27',
@@ -259,6 +278,8 @@ export const projects: Project[] = [
       },
       en: {
         tagline: 'The website of the Dopolavoro AtacCotral amateur 8-a-side football league.',
+        line: 'Website of an amateur 8-a-side football league',
+        medium: 'Website',
         summary:
           'Standings, fixtures, top scorers and playoffs for six teams, with an admin area to enter results and match events. Running cost: zero.',
         status: 'Live, 2026/27 season',
@@ -294,10 +315,13 @@ export const projects: Project[] = [
     name: 'CoachBoard',
     visible: false,
     year: '2026',
+    wall: { bg: '#5c4d14', ink: '#f4edd3' },
     stack: ['TypeScript', 'Node.js', 'Express', 'React', 'Tailwind CSS', 'Vite', 'Gemini API', 'Claude API', 'docxtemplater'],
     text: {
       it: {
         tagline: 'Generatore di schede di allenamento di pallavolo.',
+        line: 'Schede di allenamento di pallavolo generate con un LLM',
+        medium: 'Web app locale',
         summary:
           'Una web app locale che prepara le schede settimanali di una squadra. Il codice gestisce formato, vincoli, programmazione e storico; il modello inventa e descrive gli esercizi.',
         status: 'In uso da un allenatore',
@@ -318,6 +342,8 @@ export const projects: Project[] = [
       },
       en: {
         tagline: 'Volleyball training plan generator.',
+        line: 'Volleyball training plans generated with an LLM',
+        medium: 'Local web app',
         summary:
           'A local web app that prepares a team’s weekly training sheets. Code handles format, constraints, season plan and history; the model invents and describes the drills.',
         status: 'Used by a coach',
@@ -341,3 +367,16 @@ export const projects: Project[] = [
 ];
 
 export const visibleProjects = projects.filter((p) => p.visible);
+
+/** The works hung in a project's room: up to three phone screens, otherwise the wide cover plus one phone. */
+export function roomWorks(text: ProjectText): Shot[] {
+  const phones = text.gallery.filter((s) => s.kind === 'phone');
+  if (phones.length >= 2) return phones.slice(0, 3);
+  return [text.cover, ...phones.slice(0, 1)].filter((s): s is Shot => Boolean(s));
+}
+
+/** Every other screenshot of the project, shown further down its case study. */
+export function otherWorks(text: ProjectText): Shot[] {
+  const hung = new Set(roomWorks(text));
+  return [text.cover, ...text.gallery].filter((s): s is Shot => Boolean(s) && !hung.has(s as Shot));
+}

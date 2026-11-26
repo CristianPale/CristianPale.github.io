@@ -6,7 +6,7 @@ export const ui = {
     'meta.title': 'Cristian Palestrini, sviluppatore full-stack',
     'meta.description':
       'Portfolio di Cristian Palestrini: app web e mobile con Spring Boot, Angular, Ionic e modelli linguistici.',
-    'nav.projects': 'Progetti',
+    'nav.projects': 'Sale',
     'nav.skills': 'Competenze',
     'nav.about': 'Chi sono',
     'nav.contact': 'Contatti',
@@ -16,15 +16,21 @@ export const ui = {
     'lang.switchShort': 'EN',
     'hero.role': 'Sviluppatore full‑stack',
     'hero.subtitle':
-      'Costruisco app web e mobile end-to-end: Spring Boot nel backend, Angular e Ionic nel frontend, LLM dove servono.',
+      'Tre progetti finiti e in uso, esposti con le scelte tecniche dietro ciascuno.',
+    'hero.hint': 'Entra in una sala o scorri per visitarle in ordine.',
+    'board.title': 'Sale',
+    'room.number': 'Sala',
+    'room.enter': 'Entra nella sala',
+    'room.next': 'Sala successiva',
+    'exit.techniques': 'Tecniche',
     'hero.ctaProjects': 'Vedi i progetti',
     'hero.visualAlt':
       'Schermate di Duskhearth sul telefono e del sito Dopolavoro AtacCotral su desktop',
     'projects.title': 'Progetti',
     'projects.intro': 'Prodotti finiti, usati da persone vere.',
     'projects.caseStudy': 'Leggi il progetto',
-    'projects.site': 'Sito',
-    'projects.repo': 'Codice',
+    'projects.site': 'Sito online',
+    'projects.repo': 'Codice su GitHub',
     'projects.repoPrivate': 'Codice privato',
     'skills.title': 'Con cosa lavoro',
     'skills.backend': 'Backend',
@@ -33,10 +39,9 @@ export const ui = {
     'skills.infra': 'Infrastruttura',
     'about.title': 'Chi sono',
     'contact.title': 'Contatti',
-    'contact.text': 'Cerco un ruolo da sviluppatore full-stack. Il modo più rapido per raggiungermi:',
     'contact.email': 'Email',
     'contact.cv': 'Scarica il CV',
-    'case.back': 'Tutti i progetti',
+    'case.back': 'Tutte le sale',
     'case.built': 'Cosa ho costruito',
     'case.decisions': 'Scelte tecniche',
     'case.stack': 'Stack',
@@ -46,15 +51,15 @@ export const ui = {
     'case.gallery': 'Schermate',
     'case.next': 'Progetto successivo',
     'footer.source': 'Codice di questo sito',
-    'notFound.title': 'Pagina non trovata',
-    'notFound.text': 'Questo indirizzo non esiste. Forse cercavi uno dei progetti.',
+    'notFound.title': 'Questa sala non esiste',
+    'notFound.text': 'L’indirizzo non porta da nessuna parte (errore 404). Le sale aperte sono queste.',
     'notFound.home': 'Torna alla home',
   },
   en: {
     'meta.title': 'Cristian Palestrini, full-stack developer',
     'meta.description':
       'Portfolio of Cristian Palestrini: web and mobile apps built with Spring Boot, Angular, Ionic and language models.',
-    'nav.projects': 'Projects',
+    'nav.projects': 'Rooms',
     'nav.skills': 'Skills',
     'nav.about': 'About',
     'nav.contact': 'Contact',
@@ -64,15 +69,21 @@ export const ui = {
     'lang.switchShort': 'IT',
     'hero.role': 'Full‑stack developer',
     'hero.subtitle':
-      'I build web and mobile apps end to end: Spring Boot on the backend, Angular and Ionic on the front, LLMs where they help.',
+      'Three finished projects in use, shown with the technical decisions behind each one.',
+    'hero.hint': 'Step into a room, or scroll to walk through them in order.',
+    'board.title': 'Rooms',
+    'room.number': 'Room',
+    'room.enter': 'Enter the room',
+    'room.next': 'Next room',
+    'exit.techniques': 'Techniques',
     'hero.ctaProjects': 'See the projects',
     'hero.visualAlt':
       'Duskhearth screens on a phone and the Dopolavoro AtacCotral website on desktop',
     'projects.title': 'Projects',
     'projects.intro': 'Finished products that real people use.',
     'projects.caseStudy': 'Read the case study',
-    'projects.site': 'Website',
-    'projects.repo': 'Code',
+    'projects.site': 'Live site',
+    'projects.repo': 'Code on GitHub',
     'projects.repoPrivate': 'Private code',
     'skills.title': 'What I work with',
     'skills.backend': 'Backend',
@@ -81,10 +92,9 @@ export const ui = {
     'skills.infra': 'Infrastructure',
     'about.title': 'About',
     'contact.title': 'Contact',
-    'contact.text': "I'm looking for a full-stack developer role. The quickest way to reach me:",
     'contact.email': 'Email',
     'contact.cv': 'Download the CV',
-    'case.back': 'All projects',
+    'case.back': 'All rooms',
     'case.built': 'What I built',
     'case.decisions': 'Technical decisions',
     'case.stack': 'Stack',
@@ -94,8 +104,8 @@ export const ui = {
     'case.gallery': 'Screens',
     'case.next': 'Next project',
     'footer.source': 'Source of this site',
-    'notFound.title': 'Page not found',
-    'notFound.text': 'This address does not exist. You may be looking for one of the projects.',
+    'notFound.title': 'This room does not exist',
+    'notFound.text': 'This address leads nowhere (error 404). These are the open rooms.',
     'notFound.home': 'Back to the home page',
   },
 } as const;
@@ -108,6 +118,12 @@ export function t(lang: Lang, key: UiKey): string {
 
 export function homeUrl(lang: Lang): string {
   return lang === 'it' ? '/' : '/en/';
+}
+
+export function anchors(lang: Lang) {
+  return lang === 'it'
+    ? { rooms: 'sale', about: 'chi-sono', contact: 'contatti' }
+    : { rooms: 'rooms', about: 'about', contact: 'contact' };
 }
 
 export function projectUrl(lang: Lang, slug: string): string {

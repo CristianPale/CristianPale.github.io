@@ -1,0 +1,546 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T15:53:25+00:00",
+  "title": "Design System: Cristian Palestrini",
+  "extensions": {
+    "colorMeta": {
+      "plaster": {
+        "role": "neutral",
+        "displayName": "Plaster",
+        "canonical": "#e8e9e7",
+        "tonalRamp": [
+          "oklch(15% 0.001 128)",
+          "oklch(26% 0.002 128)",
+          "oklch(37% 0.002 128)",
+          "oklch(48% 0.003 128)",
+          "oklch(59% 0.003 128)",
+          "oklch(70% 0.002 128)",
+          "oklch(82% 0.002 128)",
+          "oklch(95% 0.001 128)"
+        ]
+      },
+      "plaster-ink": {
+        "role": "neutral",
+        "displayName": "Gallery Ink",
+        "canonical": "#1c1d1f",
+        "tonalRamp": [
+          "oklch(15% 0.002 264)",
+          "oklch(26% 0.002 264)",
+          "oklch(37% 0.003 264)",
+          "oklch(48% 0.004 264)",
+          "oklch(59% 0.004 264)",
+          "oklch(70% 0.003 264)",
+          "oklch(82% 0.003 264)",
+          "oklch(95% 0.002 264)"
+        ]
+      },
+      "plaster-muted": {
+        "role": "neutral",
+        "displayName": "Muted Slate",
+        "canonical": "#55575c",
+        "tonalRamp": [
+          "oklch(15% 0.004 268)",
+          "oklch(26% 0.005 268)",
+          "oklch(37% 0.006 268)",
+          "oklch(48% 0.008 268)",
+          "oklch(59% 0.008 268)",
+          "oklch(70% 0.007 268)",
+          "oklch(82% 0.005 268)",
+          "oklch(95% 0.004 268)"
+        ]
+      },
+      "plaster-line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#cbccc9",
+        "tonalRamp": [
+          "oklch(15% 0.002 122)",
+          "oklch(26% 0.002 122)",
+          "oklch(37% 0.003 122)",
+          "oklch(48% 0.004 122)",
+          "oklch(59% 0.004 122)",
+          "oklch(70% 0.003 122)",
+          "oklch(82% 0.003 122)",
+          "oklch(95% 0.002 122)"
+        ]
+      },
+      "charcoal-plaster": {
+        "role": "neutral",
+        "displayName": "Charcoal Plaster",
+        "canonical": "#18191b",
+        "tonalRamp": [
+          "oklch(15% 0.002 264)",
+          "oklch(26% 0.002 264)",
+          "oklch(37% 0.003 264)",
+          "oklch(48% 0.004 264)",
+          "oklch(59% 0.004 264)",
+          "oklch(70% 0.003 264)",
+          "oklch(82% 0.003 264)",
+          "oklch(95% 0.002 264)"
+        ]
+      },
+      "charcoal-ink": {
+        "role": "neutral",
+        "displayName": "Chalk Ink",
+        "canonical": "#e6e6e3",
+        "tonalRamp": [
+          "oklch(15% 0.002 106)",
+          "oklch(26% 0.002 106)",
+          "oklch(37% 0.003 106)",
+          "oklch(48% 0.004 106)",
+          "oklch(59% 0.004 106)",
+          "oklch(70% 0.003 106)",
+          "oklch(82% 0.002 106)",
+          "oklch(95% 0.002 106)"
+        ]
+      },
+      "charcoal-muted": {
+        "role": "neutral",
+        "displayName": "Ash Muted",
+        "canonical": "#a6a7ab",
+        "tonalRamp": [
+          "oklch(15% 0.002 275)",
+          "oklch(26% 0.003 275)",
+          "oklch(37% 0.004 275)",
+          "oklch(48% 0.005 275)",
+          "oklch(59% 0.005 275)",
+          "oklch(70% 0.005 275)",
+          "oklch(82% 0.004 275)",
+          "oklch(95% 0.002 275)"
+        ]
+      },
+      "charcoal-line": {
+        "role": "neutral",
+        "displayName": "Charcoal Hairline",
+        "canonical": "#34353a",
+        "tonalRamp": [
+          "oklch(15% 0.004 277)",
+          "oklch(26% 0.005 277)",
+          "oklch(37% 0.007 277)",
+          "oklch(48% 0.008 277)",
+          "oklch(59% 0.008 277)",
+          "oklch(70% 0.007 277)",
+          "oklch(82% 0.005 277)",
+          "oklch(95% 0.004 277)"
+        ]
+      },
+      "wall-teal": {
+        "role": "primary",
+        "displayName": "Duskhearth Deep Teal",
+        "canonical": "#1d4743",
+        "tonalRamp": [
+          "oklch(15% 0.020 187)",
+          "oklch(26% 0.027 187)",
+          "oklch(37% 0.035 187)",
+          "oklch(48% 0.043 187)",
+          "oklch(59% 0.045 187)",
+          "oklch(70% 0.037 187)",
+          "oklch(82% 0.029 187)",
+          "oklch(95% 0.020 187)"
+        ]
+      },
+      "wall-teal-ink": {
+        "role": "primary",
+        "displayName": "Mint Mist",
+        "canonical": "#e3efec",
+        "tonalRamp": [
+          "oklch(15% 0.006 179)",
+          "oklch(26% 0.008 179)",
+          "oklch(37% 0.010 179)",
+          "oklch(48% 0.012 179)",
+          "oklch(59% 0.013 179)",
+          "oklch(70% 0.010 179)",
+          "oklch(82% 0.008 179)",
+          "oklch(95% 0.006 179)"
+        ]
+      },
+      "wall-anthracite": {
+        "role": "secondary",
+        "displayName": "RingLife Anthracite",
+        "canonical": "#2b2d31",
+        "tonalRamp": [
+          "oklch(15% 0.003 264)",
+          "oklch(26% 0.004 264)",
+          "oklch(37% 0.006 264)",
+          "oklch(48% 0.007 264)",
+          "oklch(59% 0.007 264)",
+          "oklch(70% 0.006 264)",
+          "oklch(82% 0.005 264)",
+          "oklch(95% 0.003 264)"
+        ]
+      },
+      "wall-anthracite-ink": {
+        "role": "secondary",
+        "displayName": "Pale Steel",
+        "canonical": "#e7e8ea",
+        "tonalRamp": [
+          "oklch(15% 0.001 265)",
+          "oklch(26% 0.002 265)",
+          "oklch(37% 0.002 265)",
+          "oklch(48% 0.003 265)",
+          "oklch(59% 0.003 265)",
+          "oklch(70% 0.002 265)",
+          "oklch(82% 0.002 265)",
+          "oklch(95% 0.001 265)"
+        ]
+      },
+      "wall-brick": {
+        "role": "tertiary",
+        "displayName": "Dopolavoro Brick",
+        "canonical": "#8a3427",
+        "tonalRamp": [
+          "oklch(15% 0.050 31)",
+          "oklch(26% 0.070 31)",
+          "oklch(37% 0.089 31)",
+          "oklch(48% 0.108 31)",
+          "oklch(59% 0.113 31)",
+          "oklch(70% 0.094 31)",
+          "oklch(82% 0.073 31)",
+          "oklch(95% 0.050 31)"
+        ]
+      },
+      "wall-brick-ink": {
+        "role": "tertiary",
+        "displayName": "Blush",
+        "canonical": "#f7e6e2",
+        "tonalRamp": [
+          "oklch(15% 0.008 33)",
+          "oklch(26% 0.011 33)",
+          "oklch(37% 0.014 33)",
+          "oklch(48% 0.017 33)",
+          "oklch(59% 0.018 33)",
+          "oklch(70% 0.015 33)",
+          "oklch(82% 0.012 33)",
+          "oklch(95% 0.008 33)"
+        ]
+      },
+      "board-felt": {
+        "role": "neutral",
+        "displayName": "Directory Felt",
+        "canonical": "#141516",
+        "tonalRamp": [
+          "oklch(15% 0.001 248)",
+          "oklch(26% 0.001 248)",
+          "oklch(37% 0.002 248)",
+          "oklch(48% 0.002 248)",
+          "oklch(59% 0.002 248)",
+          "oklch(70% 0.002 248)",
+          "oklch(82% 0.002 248)",
+          "oklch(95% 0.001 248)"
+        ]
+      },
+      "board-felt-dark": {
+        "role": "neutral",
+        "displayName": "Directory Felt, Dark",
+        "canonical": "#0c0d0e",
+        "tonalRamp": [
+          "oklch(15% 0.001 248)",
+          "oklch(26% 0.002 248)",
+          "oklch(37% 0.002 248)",
+          "oklch(48% 0.002 248)",
+          "oklch(59% 0.003 248)",
+          "oklch(70% 0.002 248)",
+          "oklch(82% 0.002 248)",
+          "oklch(95% 0.001 248)"
+        ]
+      },
+      "board-ink": {
+        "role": "neutral",
+        "displayName": "Board Ink",
+        "canonical": "#e7e8ea",
+        "tonalRamp": [
+          "oklch(15% 0.001 265)",
+          "oklch(26% 0.002 265)",
+          "oklch(37% 0.002 265)",
+          "oklch(48% 0.003 265)",
+          "oklch(59% 0.003 265)",
+          "oklch(70% 0.002 265)",
+          "oklch(82% 0.002 265)",
+          "oklch(95% 0.001 265)"
+        ]
+      },
+      "label-card": {
+        "role": "neutral",
+        "displayName": "Label Card",
+        "canonical": "#fbfbfa",
+        "tonalRamp": [
+          "oklch(15% 0.001 106)",
+          "oklch(26% 0.001 106)",
+          "oklch(37% 0.001 106)",
+          "oklch(48% 0.001 106)",
+          "oklch(59% 0.001 106)",
+          "oklch(70% 0.001 106)",
+          "oklch(82% 0.001 106)",
+          "oklch(95% 0.001 106)"
+        ]
+      },
+      "label-ink": {
+        "role": "neutral",
+        "displayName": "Label Ink",
+        "canonical": "#1d1e20",
+        "tonalRamp": [
+          "oklch(15% 0.002 264)",
+          "oklch(26% 0.002 264)",
+          "oklch(37% 0.003 264)",
+          "oklch(48% 0.004 264)",
+          "oklch(59% 0.004 264)",
+          "oklch(70% 0.003 264)",
+          "oklch(82% 0.002 264)",
+          "oklch(95% 0.002 264)"
+        ]
+      },
+      "label-muted": {
+        "role": "neutral",
+        "displayName": "Label Muted",
+        "canonical": "#55575c",
+        "tonalRamp": [
+          "oklch(15% 0.004 268)",
+          "oklch(26% 0.005 268)",
+          "oklch(37% 0.006 268)",
+          "oklch(48% 0.008 268)",
+          "oklch(59% 0.008 268)",
+          "oklch(70% 0.007 268)",
+          "oklch(82% 0.005 268)",
+          "oklch(95% 0.004 268)"
+        ]
+      },
+      "frame": {
+        "role": "neutral",
+        "displayName": "Frame Black",
+        "canonical": "#151617",
+        "tonalRamp": [
+          "oklch(15% 0.001 248)",
+          "oklch(26% 0.001 248)",
+          "oklch(37% 0.002 248)",
+          "oklch(48% 0.002 248)",
+          "oklch(59% 0.002 248)",
+          "oklch(70% 0.002 248)",
+          "oklch(82% 0.002 248)",
+          "oklch(95% 0.001 248)"
+        ]
+      },
+      "selection-teal": {
+        "role": "primary",
+        "displayName": "Selection Teal",
+        "canonical": "#1d4743",
+        "tonalRamp": [
+          "oklch(15% 0.020 187)",
+          "oklch(26% 0.027 187)",
+          "oklch(37% 0.035 187)",
+          "oklch(48% 0.043 187)",
+          "oklch(59% 0.045 187)",
+          "oklch(70% 0.037 187)",
+          "oklch(82% 0.029 187)",
+          "oklch(95% 0.020 187)"
+        ]
+      },
+      "selection-teal-dark": {
+        "role": "primary",
+        "displayName": "Selection Teal, Dark Mode",
+        "canonical": "#8cc9bd",
+        "tonalRamp": [
+          "oklch(15% 0.027 181)",
+          "oklch(26% 0.038 181)",
+          "oklch(37% 0.048 181)",
+          "oklch(48% 0.058 181)",
+          "oklch(59% 0.061 181)",
+          "oklch(70% 0.051 181)",
+          "oklch(82% 0.039 181)",
+          "oklch(95% 0.027 181)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Owner name and room project names."
+      },
+      "display-italic": {
+        "displayName": "Display Italic",
+        "purpose": "Role line under the owner name, muted."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "About lead and contact links."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Museum label titles and directory board rows."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Long-form notes, max 62ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Museum label body; medium in italic."
+      },
+      "section-head": {
+        "displayName": "Section Head",
+        "purpose": "Left-column head of exit-hall and case-study sections."
+      }
+    },
+    "shadows": [
+      {
+        "name": "hung-work",
+        "value": "0 2px 4px rgb(0 0 0 / 0.25), 0 30px 40px -18px rgb(0 0 0 / 0.55)",
+        "purpose": "Every framed screenshot."
+      },
+      {
+        "name": "museum-label",
+        "value": "0 12px 20px -12px rgb(0 0 0 / 0.5)",
+        "purpose": "Museum label cards."
+      },
+      {
+        "name": "directory-board",
+        "value": "0 30px 40px -24px rgb(0 0 0 / 0.55)",
+        "purpose": "Entrance directory board."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-gallery",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Entrance stagger, board row nudge, next-room arrow."
+      },
+      {
+        "name": "enter",
+        "value": "translateY(14px) to none, 0.9s ease-gallery, 90ms stagger per index",
+        "purpose": "Entrance hall elements on load; reduced-motion off."
+      },
+      {
+        "name": "hang",
+        "value": "view() timeline, entry 0% to cover 30%: translateY(-26px) rotate(-0.6deg), opacity 0.2, drop-shadow tightening",
+        "purpose": "Works settling onto the wall; only with animation-timeline support and no reduced-motion."
+      },
+      {
+        "name": "link-nudge",
+        "value": "300ms transform",
+        "purpose": "Arrow icons beside links move toward their direction on hover."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Directory Board",
+      "kind": "nav",
+      "refersTo": "directory-board",
+      "description": "Entrance list of rooms with wall swatches; also the 404 wayfinding.",
+      "html": "<nav class=\"ds-board\"><ol><li><a href=\"#\"><span class=\"ds-sw\" style=\"background:#1d4743\"></span><span class=\"ds-n\">Duskhearth</span><span class=\"ds-r\">Room 1</span><span class=\"ds-d\">Async RPG with an AI narrator</span></a></li><li><a href=\"#\"><span class=\"ds-sw\" style=\"background:#8a3427\"></span><span class=\"ds-n\">Dopolavoro AtacCotral</span><span class=\"ds-r\">Room 3</span><span class=\"ds-d\">Amateur five-a-side league site</span></a></li></ol></nav>",
+      "css": ".ds-board{background:#141516;color:#e7e8ea;padding:20px 28px;outline:1px solid rgb(231 232 234/.1);box-shadow:0 30px 40px -24px rgb(0 0 0/.55);font-family:\"Familjen Grotesk Variable\",\"Helvetica Neue\",Arial,sans-serif}.ds-board ol{list-style:none;margin:0;padding:0}.ds-board li+li{border-top:1px solid rgb(231 232 234/.15)}.ds-board a{display:grid;grid-template-columns:2.75rem 1fr auto;column-gap:20px;align-items:center;padding:20px 0;color:inherit;text-decoration:none}.ds-sw{grid-row:span 2;width:44px;height:44px;outline:1px solid rgb(231 232 234/.4)}.ds-n{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.25;text-decoration-thickness:2px;text-underline-offset:6px}.ds-r{grid-row:span 2;font-size:14px;opacity:.8;transition:transform .5s cubic-bezier(.16,1,.3,1)}.ds-d{font-size:15px;opacity:.8}.ds-board a:hover .ds-n{text-decoration-line:underline}.ds-board a:hover .ds-r{transform:translateX(-6px)}.ds-board a:focus-visible{outline:2px solid currentColor;outline-offset:4px}"
+    },
+    {
+      "name": "Room",
+      "kind": "custom",
+      "refersTo": "room",
+      "description": "Full-bleed section painted in a project wall pair.",
+      "html": "<section class=\"ds-room\" style=\"--wall:#1d4743;--wall-ink:#e3efec\"><div class=\"ds-room-head\"><h2>Duskhearth</h2><span>Room 1</span></div></section>",
+      "css": ".ds-room{background:var(--wall);color:var(--wall-ink);padding:64px 32px;font-family:\"Familjen Grotesk Variable\",\"Helvetica Neue\",Arial,sans-serif}.ds-room-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}.ds-room h2{margin:0;font-size:clamp(2.75rem,7vw,6rem);font-weight:600;line-height:.95;letter-spacing:-.04em}.ds-room span{font-size:15px;opacity:.8}"
+    },
+    {
+      "name": "Framed Work",
+      "kind": "card",
+      "refersTo": "framed-work",
+      "description": "Screenshot hung as an artwork: mat, 6px frame, spot-lit shadow.",
+      "html": "<div class=\"ds-wall\"><figure class=\"ds-work\"><div class=\"ds-shot\"></div></figure></div>",
+      "css": ".ds-wall{background:#2b2d31;padding:40px}.ds-work{margin:0;max-width:320px;background:#fbfbfa;border:6px solid #151617;padding:14px;box-shadow:0 2px 4px rgb(0 0 0/.25),0 30px 40px -18px rgb(0 0 0/.55)}.ds-shot{aspect-ratio:16/10;background:#141516}"
+    },
+    {
+      "name": "Museum Label",
+      "kind": "card",
+      "refersTo": "museum-label",
+      "description": "Off-white label beside the works: name, year, italic medium plus stack, note, links.",
+      "html": "<div class=\"ds-wall2\"><div class=\"ds-label\"><p class=\"ds-t\">RingLife</p><p class=\"ds-m\">2026</p><p class=\"ds-p\"><em>App and server for Home Assistant.</em> Java 25, Spring Boot, SQLite.</p><p class=\"ds-m ds-p\">Self-hosted health dashboard for a smart ring.</p><a href=\"#\">Enter the room <svg viewBox=\"0 0 256 256\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32Z\"/></svg></a></div></div>",
+      "css": ".ds-wall2{background:#8a3427;padding:40px}.ds-label{max-width:340px;background:#fbfbfa;color:#1d1e20;padding:24px;font:14px/1.5 \"Familjen Grotesk Variable\",\"Helvetica Neue\",Arial,sans-serif;box-shadow:0 12px 20px -12px rgb(0 0 0/.5)}.ds-label p{margin:0}.ds-t{font-size:22px;font-weight:600;line-height:1.25;letter-spacing:-.015em}.ds-m{color:#55575c;margin-top:2px}.ds-p{margin-top:16px!important}.ds-label a{display:inline-flex;align-items:center;gap:8px;margin-top:20px;color:inherit;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.ds-label a svg{transition:transform .3s}.ds-label a:hover{text-decoration-thickness:2px}.ds-label a:hover svg{transform:translateX(4px)}.ds-label a:focus-visible{outline:2px solid currentColor;outline-offset:4px}"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "language-pill",
+      "description": "Name left, muted section links and the round language pill right.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-home\" href=\"#\">Cristian Palestrini</a><div><a href=\"#\">Rooms</a><a href=\"#\">About</a><a href=\"#\">Contact</a><a class=\"ds-pill\" href=\"#\">IT</a></div></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;height:72px;padding:0 32px;background:var(--bg,#e8e9e7);color:var(--fg,#1c1d1f);font:15px \"Familjen Grotesk Variable\",\"Helvetica Neue\",Arial,sans-serif}.ds-nav a{color:inherit;text-decoration:none}.ds-nav div{display:flex;align-items:center;gap:28px;color:var(--muted,#55575c)}.ds-home{font-weight:600;letter-spacing:-.01em}.ds-nav a:hover{text-decoration:underline;color:var(--fg,#1c1d1f)}.ds-pill{border:1px solid var(--line,#cbccc9);border-radius:9999px;padding:4px 12px;font-size:13px;font-weight:500}.ds-nav .ds-pill:hover{text-decoration:none;border-color:var(--fg,#1c1d1f)}.ds-nav a:focus-visible{outline:2px solid currentColor;outline-offset:4px}"
+    },
+    {
+      "name": "Contact Link",
+      "kind": "button",
+      "refersTo": "link",
+      "description": "Plain underlined link in headline type with icon and outbound arrow; the site has no buttons.",
+      "html": "<a class=\"ds-link\" href=\"#\"><svg viewBox=\"0 0 256 256\" width=\"24\" height=\"24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M224 48H32a8 8 0 0 0-8 8v136a16 16 0 0 0 16 16h176a16 16 0 0 0 16-16V56a8 8 0 0 0-8-8Zm-20.57 16L128 133.15 52.57 64ZM216 192H40V74.19l82.59 75.71a8 8 0 0 0 10.82 0L216 74.19V192Z\"/></svg>GitHub<svg class=\"ds-arr\" viewBox=\"0 0 256 256\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M200 64v104a8 8 0 0 1-16 0V83.31L69.66 197.66a8 8 0 0 1-11.32-11.32L172.69 72H88a8 8 0 0 1 0-16h104a8 8 0 0 1 8 8Z\"/></svg></a>",
+      "css": ".ds-link{display:inline-flex;align-items:center;gap:12px;color:var(--fg,#1c1d1f);font:clamp(1.4rem,2.4vw,1.9rem) \"Familjen Grotesk Variable\",\"Helvetica Neue\",Arial,sans-serif;letter-spacing:-.015em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}.ds-link:hover{text-decoration-thickness:2px}.ds-arr{transition:transform .3s}.ds-link:hover .ds-arr{transform:translate(2px,-2px)}.ds-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Small Exhibition",
+    "overview": "The site is a short walk through a gallery. A plaster entrance hall carries the owner's name and a near-black directory board listing the rooms. Each project is a room painted in its own wall colour, where screenshots hang as framed works beside a museum label. The visitor leaves through a plaster exit hall that holds the about text, techniques and plain contact links.\n\nDensity is low and the pace is architectural: full-bleed coloured rooms alternate with calm plaster, and every room repeats the same anatomy (large name, room number, hung works, label). The projects are the content; plaster, frames and labels are the gallery furniture that presents them and never competes with them. One grotesk carries every voice, upright for names and italic for roles and media, the way a museum label sets a medium line.\n\nThe world explicitly rejects the developer-portfolio default of a hero plus a grid of equal project cards.",
+    "keyCharacteristics": [
+      "Plaster halls (light grey by day, charcoal in dark mode) bracket full-bleed project rooms.",
+      "One wall colour per project, owned by the project data, never by the stylesheet.",
+      "Screenshots are hung works: light mat, 6px dark frame, soft spot-lit drop shadow.",
+      "Off-white museum labels that stay light on every wall and in both themes.",
+      "A single family, Familjen Grotesk, in upright and italic.",
+      "Square corners everywhere except the language pill."
+    ],
+    "rules": [
+      {
+        "name": "The Wall Belongs To The Project Rule",
+        "body": "A room's colour is set per project in the project data as a bg/ink pair and applied through `--wall` / `--wall-ink`. A new project gets a new wall pair, each ink reaching at least 4.5:1 on its wall at 80% opacity, since room numbers render at that opacity.",
+        "section": "colors"
+      },
+      {
+        "name": "The Rooms Keep Their Walls Rule",
+        "body": "Dark mode turns plaster into charcoal and darkens the board felt; walls, labels, mats and frames stay exactly as they are.",
+        "section": "colors"
+      },
+      {
+        "name": "The Plaster Stays Quiet Rule",
+        "body": "Halls carry no saturated colour. Links on plaster are underlined in the current ink, not tinted; the teal appears there only as the selection highlight.",
+        "section": "colors"
+      },
+      {
+        "name": "The Upright Names, Italic Roles Rule",
+        "body": "Names of people and projects are upright semibold; roles and the medium on a label are italic. Italic is never used for emphasis elsewhere.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Every voice comes from Familjen Grotesk. Hierarchy is made with size, weight, italic and tracking.",
+        "section": "typography"
+      },
+      {
+        "name": "The Spotlight Rule",
+        "body": "Shadows belong to objects hung on a wall and always fall downward and soft. Text, nav, sections and links never carry shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** give every new project a wall bg/ink pair in the project data and render it as a full-bleed room.",
+      "**Do** hang screenshots as framed works (label-card mat, 6px frame, hung-work shadow), never as bare images inside a room.",
+      "**Do** keep labels, mats and frames identical in light and dark mode; only plaster and the board change.",
+      "**Do** set roles and media in italic and names upright, all in Familjen Grotesk.",
+      "**Do** use Phosphor regular icons inlined as SVG, only beside links.",
+      "**Do** keep content visible without animation; entrance and hang motion run only under `prefers-reduced-motion: no-preference`."
+    ],
+    "donts": [
+      "**Don't** lay projects out as a grid of equal cards with a hero above them.",
+      "**Don't** round the corners of walls, works, labels or the board; the language pill is the one round form.",
+      "**Don't** add saturated colour to the plaster halls; the walls carry the colour.",
+      "**Don't** put shadows on anything that is not an object hung in the gallery.",
+      "**Don't** add a second typeface."
+    ]
+  }
+}

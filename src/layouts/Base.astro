@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { t, homeUrl, type Lang } from '../i18n/ui';
+import { t, homeUrl, anchors, type Lang } from '../i18n/ui';
 import { site } from '../data/site';
 import Icon from '../components/Icon.astro';
 
@@ -12,17 +12,27 @@ interface Props {
   altUrl: string;
   /** Path of the 1200x630 social preview inside /public. */
   ogImage?: string;
+  /**
+   * 404 only: also render the other language's header and footer, hidden,
+   * so a script can show them on paths under /en/.
+   */
+  bilingualShell?: boolean;
 }
 
-const { lang, title, description, altUrl, ogImage = '/og/home.jpg' } = Astro.props;
+const { lang, title, description, altUrl, ogImage = '/og/home.jpg', bilingualShell = false } = Astro.props;
 const otherLang: Lang = lang === 'it' ? 'en' : 'it';
 const pageTitle = title ? `${title} | ${site.name}` : t(lang, 'meta.title');
 const pageDescription = description ?? t(lang, 'meta.description');
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const home = homeUrl(lang);
-const anchors = lang === 'it'
-  ? { projects: 'progetti', skills: 'competenze', about: 'chi-sono', contact: 'contatti' }
-  : { projects: 'projects', skills: 'skills', about: 'about', contact: 'contact' };
+// Header and footer, per language: the page's own first, then the hidden alternate on a bilingual shell.
+const shells = (bilingualShell ? [lang, otherLang] : [lang]).map((l) => ({
+  lang: l,
+  other: (l === 'it' ? 'en' : 'it') as Lang,
+  home: homeUrl(l),
+  anchor: anchors(l),
+  altUrl: l === lang ? altUrl : homeUrl(lang),
+  hidden: l !== lang,
+}));
 ---
 
 <!doctype html>
@@ -45,41 +55,45 @@ const anchors = lang === 'it'
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:locale" content={lang === 'it' ? 'it_IT' : 'en_US'} />
-    <meta name="theme-color" content="#f4f4f2" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#e8e9e7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#18191b" media="(prefers-color-scheme: dark)" />
   </head>
   <body class="min-h-[100dvh] bg-bg font-sans text-fg">
-    <a href="#main" class="sr-only z-30 rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-fg focus:not-sr-only focus:fixed focus:left-4 focus:top-3">{t(lang, 'nav.skip')}</a>
-    <header class="sticky top-[env(safe-area-inset-top,0px)] z-20 border-b border-line/70 bg-bg/85 backdrop-blur">
-      <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 md:px-8">
-        <a href={home} class="font-semibold tracking-tight">{site.name}</a>
-        <div class="flex items-center gap-1 text-sm md:gap-2">
-          <a href={`${home}#${anchors.projects}`} class="hidden rounded-full px-3 py-2 text-muted hover:text-fg sm:inline-block">{t(lang, 'nav.projects')}</a>
-          <a href={`${home}#${anchors.about}`} class="hidden rounded-full px-3 py-2 text-muted hover:text-fg sm:inline-block">{t(lang, 'nav.about')}</a>
-          <a href={`${home}#${anchors.contact}`} class="rounded-full px-3 py-2 text-muted hover:text-fg">{t(lang, 'nav.contact')}</a>
-          <a
-            href={altUrl}
-            hreflang={otherLang}
-            lang={otherLang}
-            class="ml-1 rounded-full border border-line px-3 py-1.5 font-mono text-xs text-muted hover:border-fg hover:text-fg"
-            aria-label={`${t(lang, 'lang.switchShort')}, ${t(lang, 'lang.switch')}`}
-          >{t(lang, 'lang.switchShort')}</a>
-        </div>
-      </nav>
-    </header>
+    <a href="#main" class="sr-only z-30 bg-fg px-4 py-2 text-sm font-medium text-bg focus:not-sr-only focus:fixed focus:left-4 focus:top-3">{t(lang, 'nav.skip')}</a>
+    {shells.map((sh) => (
+      <header class="relative z-10" data-shell={sh.lang} lang={sh.lang} hidden={sh.hidden}>
+        <nav class="mx-auto flex h-[4.5rem] max-w-[1240px] items-center justify-between gap-6 px-5 md:px-8">
+          <a href={sh.home} class="text-[15px] font-semibold tracking-[-0.01em] no-underline hover:underline">{site.name}</a>
+          <div class="flex items-center gap-5 text-[15px] text-muted md:gap-7">
+            <a href={`${sh.home}#${sh.anchor.rooms}`} class="hidden no-underline hover:text-fg hover:underline sm:inline">{t(sh.lang, 'nav.projects')}</a>
+            <a href={`${sh.home}#${sh.anchor.about}`} class="hidden no-underline hover:text-fg hover:underline sm:inline">{t(sh.lang, 'nav.about')}</a>
+            <a href={`${sh.home}#${sh.anchor.contact}`} class="no-underline hover:text-fg hover:underline">{t(sh.lang, 'nav.contact')}</a>
+            <a
+              href={sh.altUrl}
+              hreflang={sh.other}
+              lang={sh.other}
+              class="rounded-full border border-line px-3 py-1 text-[13px] font-medium no-underline hover:border-fg hover:text-fg"
+              aria-label={`${t(sh.lang, 'lang.switchShort')}, ${t(sh.lang, 'lang.switch')}`}
+            >{t(sh.lang, 'lang.switchShort')}</a>
+          </div>
+        </nav>
+      </header>
+    ))}
 
     <main id="main">
       <slot />
     </main>
 
-    <footer class="border-t border-line">
-      <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-10 text-sm text-muted md:flex-row md:items-center md:justify-between md:px-8">
-        <p>© {new Date().getFullYear()} {site.name}</p>
-        <a href={`${site.githubUrl}/${site.githubUser}.github.io`} class="inline-flex items-center gap-2 hover:text-fg">
-          <Icon name="github" />
-          {t(lang, 'footer.source')}
-        </a>
-      </div>
-    </footer>
+    {shells.map((sh) => (
+      <footer class="border-t border-line" data-shell={sh.lang} lang={sh.lang} hidden={sh.hidden}>
+        <div class="mx-auto flex max-w-[1240px] flex-col gap-3 px-5 py-10 text-sm text-muted md:flex-row md:items-center md:justify-between md:px-8">
+          <p>© {new Date().getFullYear()} {site.name}</p>
+          <a href={`${site.githubUrl}/${site.githubUser}.github.io`} class="inline-flex items-center gap-2 no-underline hover:text-fg hover:underline">
+            <Icon name="github" />
+            {t(sh.lang, 'footer.source')}
+          </a>
+        </div>
+      </footer>
+    ))}
   </body>
 </html>

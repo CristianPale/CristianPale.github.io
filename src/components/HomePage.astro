@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
-import Shot from './Shot.astro';
-import { t, projectUrl, homeUrl, about, skills, type Lang } from '../i18n/ui';
+import Room from './Room.astro';
+import Board from './Board.astro';
+import { t, homeUrl, anchors, about, skills, type Lang } from '../i18n/ui';
 import { site } from '../data/site';
-import { visibleProjects, projects } from '../data/projects';
+import { visibleProjects } from '../data/projects';
 
 interface Props {
   lang: Lang;
@@ -12,187 +13,70 @@ interface Props {
 
 const { lang } = Astro.props;
 const altUrl = homeUrl(lang === 'it' ? 'en' : 'it');
-const anchors = lang === 'it'
-  ? { projects: 'progetti', skills: 'competenze', about: 'chi-sono', contact: 'contatti' }
-  : { projects: 'projects', skills: 'skills', about: 'about', contact: 'contact' };
+const anchor = anchors(lang);
 
-const [featured, ...others] = visibleProjects;
-const featuredText = featured.text[lang];
-const featuredPhones = featuredText.gallery.filter((s) => s.kind === 'phone').slice(0, 3);
-
-// Hero composition uses real screenshots: Dopolavoro on desktop, Duskhearth combat on a phone.
-const dopolavoro = projects.find((p) => p.slug === 'dopolavoro-ataccotral')!;
-const duskhearth = projects.find((p) => p.slug === 'duskhearth')!;
-const heroWide = dopolavoro.text[lang].cover!;
-const heroPhone = duskhearth.text[lang].gallery[1];
-
-// Alternating spans keep the secondary grid asymmetric whatever the number of projects.
-const spans = ['lg:col-span-5', 'lg:col-span-7', 'lg:col-span-7', 'lg:col-span-5'];
-
+// Contact is plain links: no invitation copy.
 const contacts = [
-  site.email && { href: `mailto:${site.email}`, label: site.email, icon: 'envelope' as const },
+  { href: site.githubUrl, label: 'GitHub', icon: 'github' as const },
   site.linkedinUrl && { href: site.linkedinUrl, label: 'LinkedIn', icon: 'linkedin' as const },
-  { href: site.githubUrl, label: `github.com/${site.githubUser}`, icon: 'github' as const },
+  site.email && { href: `mailto:${site.email}`, label: site.email, icon: 'envelope' as const },
   site.cvPath && { href: site.cvPath, label: t(lang, 'contact.cv'), icon: 'file-text' as const },
 ].filter(Boolean) as { href: string; label: string; icon: 'envelope' | 'linkedin' | 'github' | 'file-text' }[];
 ---
 
 <Base lang={lang} altUrl={altUrl}>
-  <!-- Hero -->
-  <section class="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-20 pt-12 md:px-8 md:pt-20 lg:grid-cols-12 lg:gap-8">
-    <div class="lg:col-span-6">
-      <h1 class="enter text-4xl font-semibold leading-[1.05] tracking-tighter sm:text-5xl lg:text-6xl" style="--i:0">
+  <!-- Entrance: who, and the directory board of the rooms -->
+  <div class="mx-auto grid max-w-[1240px] items-center gap-8 px-5 pb-20 pt-4 md:gap-12 md:px-8 md:pb-24 md:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+    <div>
+      <h1 class="enter text-[clamp(2.75rem,6.4vw,5.6rem)] font-semibold leading-[0.95] tracking-[-0.04em]" style="--i:0">
         {site.name}{' '}
-        <span class="mt-1 block text-[0.72em] tracking-tight text-muted">{t(lang, 'hero.role')}</span>
+        <span class="block pb-[0.06em] font-normal italic tracking-[-0.035em] text-muted">{t(lang, 'hero.role')}</span>
       </h1>
-      <p class="enter mt-6 max-w-[46ch] text-lg leading-relaxed text-muted" style="--i:1">
-        {t(lang, 'hero.subtitle')}
-      </p>
-      <div class="enter mt-8 flex flex-wrap gap-3" style="--i:2">
-        <a
-          href={`#${anchors.projects}`}
-          class="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-medium text-accent-fg transition-transform active:scale-[0.98]"
-        >
-          {t(lang, 'hero.ctaProjects')}
-          <Icon name="arrow-right" />
-        </a>
-        <a
-          href={site.githubUrl}
-          class="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium hover:border-fg active:scale-[0.98]"
-        >
-          <Icon name="github" />
-          GitHub
-        </a>
-      </div>
+      <p class="enter mt-5 max-w-[44ch] text-[17px] leading-[1.5] text-muted md:mt-7 md:text-[19px]" style="--i:1">{t(lang, 'hero.subtitle')}</p>
+      <p class="enter mt-5 text-[14px] text-muted md:mt-6" style="--i:2">{t(lang, 'hero.hint')}</p>
     </div>
 
-    <div class="enter relative lg:col-span-6" style="--i:2" role="img" aria-label={t(lang, 'hero.visualAlt')}>
-      <div class="ml-auto w-[80%]">
-        <Shot shot={{ ...heroWide, alt: '' }} sizes="(min-width: 1024px) 440px, 80vw" loading="eager" />
-      </div>
-      <div class="absolute -bottom-14 left-0 w-[27%] max-w-[160px]">
-        <Shot shot={{ ...heroPhone, alt: '' }} sizes="160px" loading="eager" class="aspect-[9/14] object-cover object-top" />
-      </div>
-    </div>
-  </section>
+    <div class="enter" style="--i:3"><Board lang={lang} id={anchor.rooms} /></div>
+  </div>
 
-  <!-- Projects -->
-  <section id={anchors.projects} class="scroll-mt-20 mx-auto max-w-6xl px-4 py-20 md:px-8">
-    <h2 class="text-3xl font-semibold tracking-tight md:text-4xl">{t(lang, 'projects.title')}</h2>
-    <p class="mt-3 max-w-[60ch] text-muted">{t(lang, 'projects.intro')}</p>
+  <!-- The rooms -->
+  {visibleProjects.map((project, i) => <Room lang={lang} project={project} number={i + 1} />)}
 
-    <!-- Featured project: full-width panel with phone screenshots -->
-    <a
-      href={projectUrl(lang, featured.slug)}
-      class="reveal group mt-12 grid overflow-hidden rounded-xl border border-line bg-surface transition-colors hover:border-accent lg:grid-cols-12"
-    >
-      <div class="flex flex-col justify-between gap-8 p-6 md:p-10 lg:col-span-5">
-        <div>
-          <h3 class="text-2xl font-semibold tracking-tight md:text-3xl">{featured.name}</h3>
-          <p class="mt-3 text-lg leading-snug">{featuredText.tagline}</p>
-          <p class="mt-4 leading-relaxed text-muted">{featuredText.summary}</p>
-        </div>
-        <div>
-          <p class="font-mono text-xs text-muted">{featured.stack.slice(0, 6).join(', ')}</p>
-          <span class="mt-6 inline-flex items-center gap-2 font-medium text-accent underline-offset-4 group-hover:underline">
-            {t(lang, 'projects.caseStudy')}
-            <Icon name="arrow-right" class="size-4 transition-transform group-hover:translate-x-1.5" />
-          </span>
-        </div>
+  <!-- Exit hall: about, techniques, contacts -->
+  <div class="mx-auto max-w-[1240px] px-5 pb-28 pt-24 md:px-8">
+    <section id={anchor.about} class="grid scroll-mt-6 gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16" aria-labelledby="about-title">
+      <h2 id="about-title" class="text-[15px] font-semibold">{t(lang, 'about.title')}</h2>
+      <div class="space-y-5">
+        <p class="max-w-[40ch] text-[clamp(1.4rem,2.4vw,1.9rem)] leading-[1.3] tracking-[-0.015em]">{about[lang][0]}</p>
+        {about[lang].slice(1).map((paragraph) => <p class="max-w-[62ch] text-[17px] leading-[1.6] text-muted">{paragraph}</p>)}
       </div>
-      <div class="flex snap-x snap-mandatory items-start gap-4 overflow-x-auto bg-bg/60 p-6 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:p-10 lg:col-span-7">
-        {featuredPhones.map((shot, i) => (
-          <div class:list={['lift w-[58%] shrink-0 snap-start md:w-auto', i === 1 ? 'md:mt-10' : 'md:mt-0']}>
-            <Shot shot={shot} sizes="(min-width: 1024px) 200px, (min-width: 768px) 30vw, 58vw" />
-          </div>
-        ))}
-      </div>
-    </a>
+    </section>
 
-    <!-- Other projects -->
-    <div class="mt-6 grid gap-6 lg:grid-cols-12">
-      {others.map((project, i) => {
-        const text = project.text[lang];
-        return (
-          <a
-            href={projectUrl(lang, project.slug)}
-            class:list={['reveal group flex flex-col overflow-hidden rounded-xl border border-line bg-surface transition-colors hover:border-accent', spans[i % spans.length]]}
-          >
-            {text.cover && (
-              <div class="overflow-hidden border-b border-line">
-                <Shot shot={text.cover} sizes="(min-width: 1024px) 640px, 100vw" class="lift !rounded-none !border-0 !shadow-none aspect-[16/9] object-cover object-top" />
-              </div>
-            )}
-            <div class="flex flex-1 flex-col gap-6 p-6 md:p-8">
-              <div>
-                <h3 class="text-xl font-semibold tracking-tight md:text-2xl">{project.name}</h3>
-                <p class="mt-2 leading-relaxed text-muted">{text.tagline}</p>
-                <p class="mt-4 font-mono text-xs text-muted">{project.stack.slice(0, 5).join(', ')}</p>
-              </div>
-              <span class="mt-auto inline-flex items-center gap-2 font-medium text-accent underline-offset-4 group-hover:underline">
-                {t(lang, 'projects.caseStudy')}
-                <Icon name="arrow-right" class="size-4 transition-transform group-hover:translate-x-1.5" />
-              </span>
-            </div>
-          </a>
-        );
-      })}
-    </div>
-  </section>
-
-  <!-- Skills -->
-  <section id={anchors.skills} class="scroll-mt-20 border-y border-line bg-surface">
-    <div class="mx-auto max-w-6xl px-4 py-20 md:px-8">
-      <h2 class="text-3xl font-semibold tracking-tight md:text-4xl">{t(lang, 'skills.title')}</h2>
-      <div class="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+    <section class="mt-20 grid gap-6 border-t border-line pt-10 lg:grid-cols-[1fr_2fr] lg:gap-16" aria-labelledby="tech-title">
+      <h2 id="tech-title" class="text-[15px] font-semibold">{t(lang, 'exit.techniques')}</h2>
+      <dl class="grid gap-x-8 gap-y-3 text-[17px] sm:grid-cols-[11rem_1fr]">
         {skills.map((group) => (
-          <div class="reveal">
-            <h3 class="text-sm font-medium text-muted">{t(lang, group.key)}</h3>
-            <ul class="mt-4 flex flex-wrap gap-2">
-              {group.items.map((item) => (
-                <li class="rounded-full border border-line px-3 py-1 font-mono text-xs">{item}</li>
-              ))}
-            </ul>
-          </div>
+          <>
+            <dt class="text-muted">{t(lang, group.key)}</dt>
+            <dd class="mb-3 sm:mb-0">{group.items.join(', ')}</dd>
+          </>
         ))}
-      </div>
-    </div>
-  </section>
+      </dl>
+    </section>
 
-  <!-- About -->
-  <section id={anchors.about} class="scroll-mt-20 mx-auto max-w-6xl px-4 py-20 md:px-8">
-    <div class="grid gap-8 lg:grid-cols-12">
-      <h2 class="text-3xl font-semibold tracking-tight md:text-4xl lg:col-span-4">{t(lang, 'about.title')}</h2>
-      <div class="reveal space-y-5 lg:col-span-8">
-        <p class="text-xl leading-relaxed md:text-2xl">{about[lang][0]}</p>
-        {about[lang].slice(1).map((paragraph) => (
-          <p class="max-w-[65ch] leading-relaxed text-muted">{paragraph}</p>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section id={anchors.contact} class="scroll-mt-20 mx-auto max-w-6xl px-4 pb-24 pt-8 md:px-8">
-    <div class="rounded-xl border border-line bg-surface p-6 md:p-12">
-      <h2 class="text-3xl font-semibold tracking-tight md:text-5xl">{t(lang, 'contact.title')}</h2>
-      <p class="mt-4 max-w-[50ch] text-muted">{t(lang, 'contact.text')}</p>
-      <ul class="mt-10 grid gap-3 md:grid-cols-2">
+    <section id={anchor.contact} class="mt-20 grid scroll-mt-6 gap-6 border-t border-line pt-10 lg:grid-cols-[1fr_2fr] lg:gap-16" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="text-[15px] font-semibold">{t(lang, 'contact.title')}</h2>
+      <ul class="flex flex-wrap gap-x-10 gap-y-4 text-[clamp(1.4rem,2.4vw,1.9rem)] tracking-[-0.015em]">
         {contacts.map((c) => (
           <li>
-            <a
-              href={c.href}
-              class="group flex items-center justify-between gap-4 rounded-xl border border-line px-5 py-4 hover:border-accent hover:text-accent"
-            >
-              <span class="inline-flex min-w-0 items-center gap-3">
-                <Icon name={c.icon} class="size-5 shrink-0" />
-                <span class="truncate">{c.label}</span>
-              </span>
-              <Icon name="arrow-up-right" class="size-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            <a href={c.href} class="group inline-flex items-center gap-3 underline decoration-1 underline-offset-[6px] hover:decoration-2">
+              <Icon name={c.icon} class="size-6 shrink-0" />
+              {c.label}
+              <Icon name="arrow-up-right" class="size-5 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
           </li>
         ))}
       </ul>
-    </div>
-  </section>
+    </section>
+  </div>
 </Base>

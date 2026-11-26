@@ -1,0 +1,100 @@
+---
+// One project room: wall colour, hung works, museum label.
+import Shot from './Shot.astro';
+import Icon from './Icon.astro';
+import { t, projectUrl, type Lang } from '../i18n/ui';
+import { roomWorks, type Project, type Shot as ShotType } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+  project: Project;
+  number: number;
+  /** On the home page the label links to the case study; on the case study it doesn't. */
+  showEnter?: boolean;
+  headingLevel?: 'h1' | 'h2';
+}
+
+const { lang, project, number, showEnter = true, headingLevel = 'h2' } = Astro.props;
+const text = project.text[lang];
+const Heading = headingLevel;
+
+const works: ShotType[] = roomWorks(text);
+const layout = works.every((w) => w.kind === 'phone') ? 'phones' : works.length > 1 ? 'wide-phone' : 'wide';
+const id = `${t(lang, 'room.number').toLowerCase()}-${project.slug}`;
+// Short domains read well as the link text; long ones fall back to a plain label.
+const host = project.siteUrl ? new URL(project.siteUrl).hostname.replace(/^www\./, '') : '';
+const siteLabel = host.length <= 20 ? host : t(lang, 'projects.site');
+---
+
+<section
+  id={id}
+  class="room scroll-mt-4"
+  style={`--wall:${project.wall.bg};--wall-ink:${project.wall.ink}`}
+  aria-labelledby={`${id}-title`}
+>
+  <div class="mx-auto max-w-[1240px] px-5 pb-24 pt-20 md:px-8 md:pb-28 md:pt-24">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+      <Heading id={`${id}-title`} class="text-[clamp(2.75rem,7vw,6rem)] font-semibold leading-[0.95] tracking-[-0.04em]">{project.name}</Heading>
+      <span class="text-[15px] opacity-80">{t(lang, 'room.number')} {number}</span>
+    </div>
+
+    <div
+      class:list={[
+        'mt-14 grid items-end gap-8 md:mt-16 md:gap-10',
+        layout === 'phones' && 'lg:grid-cols-[repeat(3,minmax(0,210px))_1fr]',
+        layout === 'wide' && 'lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]',
+        layout === 'wide-phone' && 'lg:grid-cols-[minmax(0,2.2fr)_minmax(0,190px)_minmax(0,1fr)]',
+      ]}
+    >
+      <!-- Below lg the works keep a readable size: phones hang in a row you can swipe, wide works stack. -->
+      <div
+        class:list={[
+          'lg:contents',
+          layout === 'phones' && '-mx-5 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-6 pt-2 md:-mx-8 md:px-8',
+          layout !== 'phones' && 'grid items-end gap-8',
+        ]}
+      >
+        {works.map((shot, i) => (
+          <div
+            class:list={[
+              'hang-in',
+              layout === 'phones' && 'w-[64vw] max-w-[260px] shrink-0 snap-start self-start lg:w-auto lg:max-w-none',
+              layout === 'phones' && i === 1 && 'lg:mt-14',
+              shot.kind === 'phone' && layout !== 'phones' && 'w-[60%] max-w-[260px] lg:w-auto',
+            ]}
+          >
+            <Shot shot={shot} framed sizes={shot.kind === 'phone' ? '(min-width: 1024px) 210px, 64vw' : '(min-width: 1024px) 720px, 100vw'} />
+          </div>
+        ))}
+      </div>
+
+      <div class="museum-label w-full max-w-[340px] p-6 text-[14px] leading-[1.5] lg:justify-self-end">
+        <p class="text-[22px] font-semibold leading-tight tracking-[-0.015em]">{project.name}</p>
+        <p class="mt-0.5 text-label-muted">{project.year}</p>
+        <p class="mt-4"><em>{text.medium}.</em> {project.stack.slice(0, 7).join(', ')}.</p>
+        <p class="mt-4 text-label-muted">{text.tagline}</p>
+        <div class="mt-5 flex flex-col items-start gap-2">
+          {showEnter && (
+            <a href={projectUrl(lang, project.slug)} class="group inline-flex items-center gap-2 font-semibold underline decoration-1 underline-offset-4 hover:decoration-2">
+              {t(lang, 'room.enter')}
+              <Icon name="arrow-right" class="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </a>
+          )}
+          {project.siteUrl && (
+            <a href={project.siteUrl} class="inline-flex items-center gap-2 font-semibold underline decoration-1 underline-offset-4 hover:decoration-2">
+              {siteLabel}
+              <Icon name="arrow-up-right" class="size-4" />
+            </a>
+          )}
+          {project.repoUrl && (
+            <a href={project.repoUrl} class="inline-flex items-center gap-2 font-semibold underline decoration-1 underline-offset-4 hover:decoration-2">
+              {t(lang, 'projects.repo')}
+              <Icon name="arrow-up-right" class="size-4" />
+            </a>
+          )}
+          <span class="text-label-muted">{text.status}{project.repoPrivate && !project.repoUrl ? `, ${t(lang, 'projects.repoPrivate').toLowerCase()}` : ''}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,46 +1,57 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/geist';
-@import '@fontsource-variable/geist-mono';
+@import '@fontsource-variable/familjen-grotesk/wght.css';
+@import '@fontsource-variable/familjen-grotesk/wght-italic.css';
 
 /*
-  Theme: auto light/dark from prefers-color-scheme, one accent (cobalt).
-  Shape rule: images and panels use rounded-xl (12px), interactive pills use rounded-full.
+  World: a small exhibition. Plaster entrance and exit, one wall colour per project room
+  (wall colours live in src/data/projects.ts), screenshots hung as framed works, museum labels.
+  Shape rule: walls, works and labels are square-cornered; only the language pill is round.
 */
 :root {
-  --bg: #f4f4f2;
-  --surface: #ffffff;
-  --fg: #161618;
-  --muted: #5b5b62;
-  --line: #dcdcd8;
-  --accent: #2743c9;
+  --bg: #e8e9e7; /* plaster */
+  --surface: #f2f2f0;
+  --fg: #1c1d1f;
+  --muted: #55575c;
+  --line: #cbccc9;
+  --accent: #1d4743; /* text selection colour, taken from the first room's wall */
   --accent-fg: #ffffff;
-  --shadow: 24 24 40;
+  --board: #141516; /* entrance directory board: near-black felt, a value no wall uses */
+  --board-ink: #e7e8ea;
+  --label: #fbfbfa; /* museum labels and mats stay light on every wall */
+  --label-ink: #1d1e20;
+  --label-muted: #55575c;
+  --frame: #151617;
+  --shadow: 18 20 22;
   color-scheme: light;
 }
 
-/* Dark palette: follows the OS unless a page sets data-theme explicitly. */
+/* Dark: charcoal plaster, the rooms keep their walls. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #111113;
-    --surface: #1a1a1d;
-    --fg: #ececee;
-    --muted: #a2a2aa;
-    --line: #2c2c31;
-    --accent: #8fa2ff;
-    --accent-fg: #0f1222;
+    --bg: #18191b;
+    --surface: #202124;
+    --fg: #e6e6e3;
+    --muted: #a6a7ab;
+    --line: #34353a;
+    --accent: #8cc9bd;
+    --accent-fg: #0f2422;
+    --board: #0c0d0e;
+    --board-ink: #e7e8ea;
     --shadow: 0 0 0;
     color-scheme: dark;
   }
 }
 
 :root[data-theme='dark'] {
-  --bg: #111113;
-  --surface: #1a1a1d;
-  --fg: #ececee;
-  --muted: #a2a2aa;
-  --line: #2c2c31;
-  --accent: #8fa2ff;
-  --accent-fg: #0f1222;
+  --bg: #18191b;
+  --surface: #202124;
+  --fg: #e6e6e3;
+  --muted: #a6a7ab;
+  --line: #34353a;
+  --accent: #8cc9bd;
+  --accent-fg: #0f2422;
+  --board: #0c0d0e;
+  --board-ink: #e7e8ea;
   --shadow: 0 0 0;
   color-scheme: dark;
 }
@@ -53,14 +64,27 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
-  --font-sans: 'Geist Variable', system-ui, sans-serif;
-  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+  --color-board: var(--board);
+  --color-board-ink: var(--board-ink);
+  --color-label: var(--label);
+  --color-label-ink: var(--label-ink);
+  --color-label-muted: var(--label-muted);
+  --color-frame: var(--frame);
+  --font-sans: 'Familjen Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
 }
 
 html {
   background: var(--bg);
   color: var(--fg);
   -webkit-font-smoothing: antialiased;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
 ::selection {
@@ -69,57 +93,79 @@ html {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 4px;
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
 }
 
-.shot-shadow {
+/* A project room: wall colour comes from the project, set inline as --wall / --wall-ink. */
+.room {
+  background: var(--wall);
+  color: var(--wall-ink);
+}
+.room ::selection {
+  background: var(--wall-ink);
+  color: var(--wall);
+}
+
+/* A hung work: white mat, thin dark frame, light falling from a spot above. */
+.work {
+  background: var(--label);
+  border: 6px solid var(--frame);
+  padding: 14px;
   box-shadow:
-    0 1px 2px rgb(var(--shadow) / 0.08),
-    0 24px 48px -24px rgb(var(--shadow) / 0.35);
+    0 2px 4px rgb(0 0 0 / 0.25),
+    0 30px 40px -18px rgb(0 0 0 / 0.55);
+}
+.work.is-phone {
+  padding: 10px;
 }
 
-/* Entry and scroll reveals. Disabled entirely under reduced motion. */
+/* Museum label. */
+.museum-label {
+  background: var(--label);
+  color: var(--label-ink);
+  box-shadow: 0 12px 20px -12px rgb(0 0 0 / 0.5);
+}
+
+/* Scroll-driven entrance of works; content is visible by default and without support. */
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
 
   .enter {
-    animation: enter 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: enter 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
     animation-delay: calc(var(--i, 0) * 90ms);
   }
 
   @supports (animation-timeline: view()) {
-    .reveal {
-      animation: enter linear both;
+    .hang-in {
+      animation: hang linear both;
       animation-timeline: view();
-      animation-range: entry 5% cover 25%;
+      animation-range: entry 0% cover 30%;
     }
-  }
-
-  .lift {
-    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .group:hover .lift {
-    transform: translateY(-4px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
   }
 }
 
 @keyframes enter {
   from {
-    opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(14px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* A work being hung: it settles from slightly above, its shadow tightening as it meets the wall. */
+@keyframes hang {
+  from {
+    opacity: 0.2;
+    transform: translateY(-26px) rotate(-0.6deg);
+    filter: drop-shadow(0 40px 30px rgb(0 0 0 / 0.35));
   }
   to {
     opacity: 1;
     transform: none;
+    filter: none;
   }
 }
