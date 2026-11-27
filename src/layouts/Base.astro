@@ -111,18 +111,17 @@ const shells = (bilingualShell ? [lang, otherLang] : [lang]).map((l) => ({
       </footer>
     ))}
     <script is:inline>
-      // The one authored moment: when a reel scrolls into view its leader counts 3-2-1, then the lamp
-      // lights the screen. Without JS, or with reduced motion, every screen is simply lit.
+      // The one authored moment: when half of a reel's screen is on view, its leader counts 3-2-1, then the
+      // lamp lights the screen. Without JS, or with reduced motion, every screen is simply lit.
       (() => {
         const reels = [...document.querySelectorAll('.reel')];
         if (!reels.length || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
         document.documentElement.classList.add('js');
-        const vh = innerHeight;
         const io = new IntersectionObserver((entries) => {
           for (const e of entries) {
             if (!e.isIntersecting) continue;
             io.unobserve(e.target);
-            const reel = e.target;
+            const reel = e.target.closest('.reel');
             const num = reel.querySelector('.count-num');
             const sweep = reel.querySelector('.sweep');
             const t0 = performance.now();
@@ -141,14 +140,16 @@ const shells = (bilingualShell ? [lang, otherLang] : [lang]).map((l) => ({
             };
             requestAnimationFrame(tick);
           }
-        }, { threshold: 0.15 });
+        }, { threshold: 0.5 });
         for (const reel of reels) {
-          // A reel already on screen at load (a case study) is lit straight away; the rest wait dark.
-          if (reel.getBoundingClientRect().top < vh * 0.6) reel.classList.add('is-lit');
+          const screen = reel.querySelector('.screen');
+          const box = screen ? screen.getBoundingClientRect() : reel.getBoundingClientRect();
+          // A screen already well in view at load (a case study) is lit straight away; the rest wait dark.
+          if (!screen || box.top + box.height / 2 < innerHeight) reel.classList.add('is-lit');
           else {
             reel.classList.add('is-dark');
             reel.querySelector('.count-num').textContent = '3';
-            io.observe(reel);
+            io.observe(screen);
           }
         }
       })();

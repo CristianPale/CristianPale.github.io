@@ -22,7 +22,8 @@
   --tape: #ebe0c6;
   --tape-ink: #1d1a16;
   --tape-muted: #4b443a;
-  --lamp: #e0583d; /* the booth's "now showing" lamp: live state only */
+  --lamp: #e0583d; /* status lamp, red: not released yet */
+  --lamp-live: #5cc46a; /* status lamp, green: released and in use */
   color-scheme: dark; /* the booth stays dark whatever the OS theme */
 }
 
@@ -36,6 +37,7 @@
   --color-tape-ink: var(--tape-ink);
   --color-tape-muted: var(--tape-muted);
   --color-lamp: var(--lamp);
+  --color-lamp-live: var(--lamp-live);
   --font-sans: 'Familjen Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
   --font-display: 'Big Shoulders Display Variable', 'Arial Narrow', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
@@ -217,7 +219,7 @@ h3 {
   }
 }
 
-/* Live status lamp on the booth sheet. */
+/* Status lamp on the booth sheet: green when the product is out, red while it is not. */
 .lamp::before {
   content: '';
   display: inline-block;
@@ -228,6 +230,10 @@ h3 {
   border-radius: 50%;
   background: var(--lamp);
   box-shadow: 0 0 0 3px rgb(224 88 61 / 0.18);
+}
+.lamp.is-live::before {
+  background: var(--lamp-live);
+  box-shadow: 0 0 0 3px rgb(92 196 106 / 0.2);
 }
 
 /* ---------- Zoom dialog: the screenshot projected large in the dark booth ---------- */

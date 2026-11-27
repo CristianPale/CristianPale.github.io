@@ -46,6 +46,8 @@ export interface Project {
   stack: string[];
   siteUrl?: string;
   repoUrl?: string;
+  /** true when the product is released and in use (green status lamp); false while it is not out yet (red). */
+  live: boolean;
   /** Shows a "private code" note when the repository is not public. */
   repoPrivate?: boolean;
   text: Record<Lang, ProjectText>;
@@ -56,6 +58,7 @@ export const projects: Project[] = [
     slug: 'duskhearth',
     name: 'Duskhearth',
     visible: true,
+    live: false,
     year: '2026',
     stack: [
       'Java 21',
@@ -81,7 +84,7 @@ export const projects: Project[] = [
         line: 'Gioco di ruolo con un narratore AI, per iOS e Android',
         medium: 'App iOS e Android',
         summary:
-          'Ogni giocatore scrive la sua mossa quando ha tempo. Quando tutto il gruppo ha agito, il Narratore (Claude) racconta cosa succede. Le campagne vanno avanti al ritmo del gruppo, senza serate da organizzare.',
+          'Ogni giocatore scrive la sua mossa quando ha tempo. Quando tutto il gruppo ha agito, un narratore AI racconta cosa succede. Le campagne vanno avanti al ritmo del gruppo, senza serate da organizzare.',
         status: 'Beta privata (TestFlight e APK)',
         built: [
           'Un motore di regole deterministico nel backend: il modello interpreta l’azione e racconta l’esito, mentre prove, danni, cure, bottino e negozi li calcola il codice.',
@@ -116,7 +119,7 @@ export const projects: Project[] = [
         line: 'Role-playing game with an AI narrator, for iOS and Android',
         medium: 'iOS and Android app',
         summary:
-          'Each player writes their move when they have time. Once the whole party has acted, the Narrator (Claude) tells what happens. Campaigns move at the group’s pace, with no game nights to schedule.',
+          'Each player writes their move when they have time. Once the whole party has acted, an AI narrator tells what happens. Campaigns move at the group’s pace, with no game nights to schedule.',
         status: 'Private beta (TestFlight and APK)',
         built: [
           'A deterministic rules engine in the backend: the model reads the action and narrates the outcome, while checks, damage, healing, loot and shops are computed in code.',
@@ -152,6 +155,7 @@ export const projects: Project[] = [
     slug: 'ringlife',
     name: 'RingLife',
     visible: true,
+    live: true,
     year: '2026',
     stack: [
       'Java 25',
@@ -235,6 +239,7 @@ export const projects: Project[] = [
     slug: 'dopolavoro-ataccotral',
     name: 'Dopolavoro AtacCotral',
     visible: true,
+    live: true,
     year: '2026',
     stack: ['Angular 22', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Cloudflare', 'Vitest', 'GitHub Actions'],
     siteUrl: 'https://dopolavoro-ataccotral.cristian-palestrini.workers.dev/',
@@ -308,6 +313,7 @@ export const projects: Project[] = [
     slug: 'coachboard',
     name: 'CoachBoard',
     visible: false,
+    live: true,
     year: '2026',
     stack: ['TypeScript', 'Node.js', 'Express', 'React', 'Tailwind CSS', 'Vite', 'Gemini API', 'Claude API', 'docxtemplater'],
     text: {

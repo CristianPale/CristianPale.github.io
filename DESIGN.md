@@ -13,6 +13,7 @@ colors:
   tape-ink: "#1d1a16"
   tape-muted: "#4b443a"
   lamp: "#e0583d"
+  lamp-live: "#5cc46a"
   screen-black: "#000000"
 typography:
   display:
@@ -120,7 +121,7 @@ components:
 
 The site is a small projection booth running three reels. The visitor enters the dark booth, reads who the owner is, and sees the rack: a panel of film cans seen from above, each with a cream tape label naming the reel. Each project is then a reel: a leader countdown counts 3-2-1, the lamp lights the screen with the project's main shot, and the projectionist's sheet beside it lists year, status and film stock with the links. A dashed changeover line hands off to the next reel; after the last one ("End of screening") the house lights stay low for about, skills and contact links.
 
-The booth is dark in both OS themes, on purpose: a film is watched with the lights off. The only light is tungsten cream text, the projected screens, and one red "now showing" lamp reserved for live status. Density is moderate and the pace is sequential, one reel after another, each repeating the same anatomy. The projects (their screenshots) are the content; cans, leader, screen frame and sheet are booth equipment that presents them.
+The booth is dark in both OS themes, on purpose: a film is watched with the lights off. The only light is tungsten cream text, the projected screens, and one status lamp on each reel: green when the product is released, red while it is not. Density is moderate and the pace is sequential, one reel after another, each repeating the same anatomy. The projects (their screenshots) are the content; cans, leader, screen frame and sheet are booth equipment that presents them.
 
 The world replaces the earlier exhibition world entirely and rejects the developer-portfolio default of a hero plus a grid of equal project cards.
 
@@ -135,13 +136,13 @@ The world replaces the earlier exhibition world entirely and rejects the develop
 
 ## Colors
 
-A warm near-black booth lit only by tungsten, with one red lamp for live state.
+A warm near-black booth lit only by tungsten, with one status lamp: green for released, red for not yet released.
 
 ### Primary
 - **Tungsten Cream** (tungsten, #efe5d2): all primary text, headings, the countdown numeral, the selection background (inverted to booth ink), and focus outlines via currentColor.
 
 ### Tertiary
-- **Now-Showing Lamp** (lamp, #e0583d): the 8px status dot (`.lamp`) on a reel's sheet, with a 3px halo at 18%. It marks live status and nothing else.
+- **Status Lamp** (lamp, #e0583d; lamp-live, #5cc46a): the 8px status dot (`.lamp`) on a reel's sheet, with a 3px halo. Red while the product is not released, green (`.lamp.is-live`, from the project's `live` flag) once it is out and in use. It marks release status and nothing else.
 
 ### Neutral
 - **Booth Dark** (booth, #0d0c0b): page background, body, `theme-color`.
@@ -155,7 +156,7 @@ A warm near-black booth lit only by tungsten, with one red lamp for live state.
 ### Named Rules
 **The Lights Stay Off Rule.** The site is dark in light and dark OS themes alike. There is no light palette and no `prefers-color-scheme` switch.
 
-**The One Lamp Rule.** Saturated colour appears only as the lamp, and the lamp only marks a project's live status. Links, hovers and headings never take it.
+**The One Lamp Rule.** Saturated colour appears only as the status lamp (red or green), and the lamp only marks whether a project is released. Links, hovers and headings never take it.
 
 **The Tungsten Link Rule.** Links are tungsten or dim tungsten and gain an underline (or switch from dim to full tungsten) on hover; they are never tinted.
 
@@ -199,7 +200,7 @@ Depth comes from light, not interface elevation. The booth surface and panels ar
 - **Film can** (`box-shadow: inset 0 0 0 6px #a9abac, inset 0 0 0 8px #5b5d5e, 0 18px 26px -14px rgb(0 0 0 / 0.8)`): rims plus a drop shadow; a radial sheen at 30% 25% (white 28%) sits on top.
 - **Tape label** (`box-shadow: 0 2px 3px rgb(0 0 0 / 0.35)`): the tape on each can.
 - **Screen** (`box-shadow: 0 0 0 1px #000, 0 40px 80px -40px rgb(239 229 210 / 0.16)`): projected-light spill; an inner radial vignette (transparent 55% to black 42%) darkens toward the masking.
-- **Lamp halo** (`box-shadow: 0 0 0 3px rgb(224 88 61 / 0.18)`): the status dot.
+- **Lamp halo** (`box-shadow: 0 0 0 3px rgb(224 88 61 / 0.18)`, green `rgb(92 196 106 / 0.2)`): the status dot.
 
 ### Named Rules
 **The Only The Screen Glows Rule.** Light-coloured shadow belongs to the screen alone. Text, nav, sheet and sections carry no shadow.
@@ -238,7 +239,7 @@ Body links use the default underline (1px, offset 0.22em); contact links are 6px
 Every focusable element uses a 2px outline in currentColor, offset 4px.
 
 ### Motion: The Screening
-The one authored moment, run by an inline script in Base.astro. With JS, IntersectionObserver and `prefers-reduced-motion: no-preference`, reels below 60% of the first viewport start dark (`is-dark`: the shot is hidden, opacity 0, so the screen is plain black) with the leader at 3. When 15% of a reel enters view, the leader counts 3-2-1 at 700ms per step with the sweep turning, then the reel becomes `is-lit`: the shot fades up over 0.9s from brightness 0.5 and 3px blur, sharpening over 1.4s (cubic-bezier(0.16, 1, 0.3, 1)) and the cue flashes once (3.6s, after 2.2s). Each reel plays once. Reels already in view at load are lit at once. Without JS or with reduced motion every screen is lit and the leader reads 1. Smooth scrolling also applies only without reduced motion.
+The one authored moment, run by an inline script in Base.astro. With JS, IntersectionObserver and `prefers-reduced-motion: no-preference`, reels whose screen is not at least half in view at load start dark (`is-dark`: the shot is hidden, opacity 0, so the screen is plain black) with the leader at 3. When half of a reel's screen is in view (IntersectionObserver on `.screen`, threshold 0.5), the leader counts 3-2-1 at 700ms per step with the sweep turning, then the reel becomes `is-lit`: the shot fades up over 0.9s from brightness 0.5 and 3px blur, sharpening over 1.4s (cubic-bezier(0.16, 1, 0.3, 1)) and the cue flashes once (3.6s, after 2.2s). Each reel plays once. Reels whose screen is already half in view at load are lit at once (the case study). Without JS or with reduced motion every screen is lit and the leader reads 1. Smooth scrolling also applies only without reduced motion.
 
 ## Do's and Don'ts
 
@@ -246,7 +247,7 @@ The one authored moment, run by an inline script in Base.astro. With JS, Interse
 - **Do** present every new project as a reel: leader, display-caps title with italic media line, screen, projectionist's sheet, changeover.
 - **Do** give every new project a can in the rack with a tape label, and keep the rack the entrance's wayfinding.
 - **Do** keep the whole site on booth dark in both OS themes, with tungsten type and rule dividers.
-- **Do** use the lamp only for a project's live status on the sheet.
+- **Do** use the lamp only for a project's release status on the sheet: green released, red not yet.
 - **Do** set names and section heads in Big Shoulders 800 caps, reading text in Familjen, and numbers in `.booth-data` Plex Mono only.
 - **Do** keep every screen fully visible without JS and under reduced motion; the countdown and light-up are an enhancement that runs once.
 - **Do** use Phosphor regular icons inlined as SVG, only beside links.
@@ -254,7 +255,7 @@ The one authored moment, run by an inline script in Base.astro. With JS, Interse
 ### Don't:
 - **Don't** lay projects out as a grid of equal cards under a hero.
 - **Don't** add a light theme or brighten the booth surface.
-- **Don't** use the lamp red, or any other saturated colour, for links, hovers or decoration.
+- **Don't** use the lamp red or green, or any other saturated colour, for links, hovers or decoration.
 - **Don't** put Plex Mono on running text or Big Shoulders on body copy.
 - **Don't** round panels, screens, sheets or tapes; round shapes belong to round objects and the language pill.
 - **Don't** give text or panels a glow; only the screen spills light.

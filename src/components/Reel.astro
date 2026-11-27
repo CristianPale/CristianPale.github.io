@@ -75,7 +75,7 @@ const status = `${text.status}${project.repoPrivate && !project.repoUrl ? `, ${t
         </div>
         <div class="contents md:block md:border-r md:border-rule">
           <dt class="border-b border-r border-rule px-3.5 py-2.5 text-tungsten-dim md:border-r-0">{t(lang, 'case.status')}</dt>
-          <dd class="lamp flex gap-2 border-b border-rule px-3.5 py-2.5 md:border-b-0">{status}</dd>
+          <dd class:list={['lamp flex gap-2 border-b border-rule px-3.5 py-2.5 md:border-b-0', project.live && 'is-live']}>{status}</dd>
         </div>
         <div class="contents md:block md:border-r md:border-rule">
           <dt class="border-b border-r border-rule px-3.5 py-2.5 text-tungsten-dim md:border-r-0">{t(lang, 'reel.stock')}</dt>
