@@ -107,6 +107,7 @@ export const projects: Project[] = [
         ],
         cover: { src: dhSite, alt: 'Home page del sito duskhearth.app', kind: 'wide' },
         gallery: [
+          { src: dhStoryEn, alt: 'Schermata della storia con la narrazione dell’ultimo turno (interfaccia in inglese)', kind: 'phone' },
           { src: dhPaceIt, alt: 'Storia: la tua azione è inviata, il prossimo turno arriva tra sei ore', kind: 'phone' },
         ],
       },

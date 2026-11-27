@@ -47,7 +47,7 @@ const moreWides = more.filter((s) => s.kind === 'wide');
 
     {moreWides.map((shot) => (
       <div class="mt-20">
-        <div class="screen"><Shot shot={shot} sizes="(min-width: 1240px) 1140px, 100vw" /></div>
+        <div class="screen"><Shot shot={shot} group={project.slug} sizes="(min-width: 1240px) 1140px, 100vw" /></div>
       </div>
     ))}
 
@@ -55,7 +55,7 @@ const moreWides = more.filter((s) => s.kind === 'wide');
       <div class="mt-20 grid grid-cols-2 items-end gap-8 sm:grid-cols-3 lg:max-w-[820px]">
         {morePhones.map((shot) => (
           <div>
-            <Shot shot={shot} sizes="(min-width: 1024px) 250px, 45vw" class="border border-rule" />
+            <Shot shot={shot} group={project.slug} sizes="(min-width: 1024px) 250px, 45vw" class="border border-rule" />
           </div>
         ))}
       </div>

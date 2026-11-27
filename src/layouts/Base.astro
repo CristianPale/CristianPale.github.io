@@ -83,15 +83,20 @@ const shells = (bilingualShell ? [lang, otherLang] : [lang]).map((l) => ({
       <slot />
     </main>
 
-    <!-- Zoom: one dialog for every screenshot link (.zoom-link). -->
+    <!-- Zoom: one dialog for every screenshot link (.zoom-link); links sharing data-zoom-group form a carousel. -->
     <dialog id="zoom" class="zoom-dialog" aria-label={t(lang, 'zoom.open')}>
       <form method="dialog">
         <button class="zoom-close" aria-label={t(lang, 'zoom.close')}><Icon name="close" class="size-6" /></button>
       </form>
       <figure class="zoom-figure">
         <img class="zoom-img" alt="" />
-        <figcaption class="zoom-caption"></figcaption>
+        <figcaption class="zoom-caption">
+          <span class="zoom-count booth-data"></span>
+          <span class="zoom-text"></span>
+        </figcaption>
       </figure>
+      <button type="button" class="zoom-nav zoom-prev" aria-label={t(lang, 'zoom.prev')}><Icon name="arrow-left" class="size-6" /></button>
+      <button type="button" class="zoom-nav zoom-next" aria-label={t(lang, 'zoom.next')}><Icon name="arrow-right" class="size-6" /></button>
     </dialog>
 
     {shells.map((sh) => (
@@ -149,20 +154,54 @@ const shells = (bilingualShell ? [lang, otherLang] : [lang]).map((l) => ({
       })();
     </script>
     <script is:inline>
-      // Open screenshot links in the zoom dialog; close on Esc, the X, or a click outside the image.
+      // Open screenshot links in the zoom dialog. Links sharing data-zoom-group form a carousel:
+      // arrows, keyboard left/right and horizontal swipes step through it. Close on Esc, the X, or a click outside.
       (() => {
         const dialog = document.getElementById('zoom');
         if (!dialog || typeof dialog.showModal !== 'function') return;
         const img = dialog.querySelector('.zoom-img');
-        const caption = dialog.querySelector('.zoom-caption');
+        const text = dialog.querySelector('.zoom-text');
+        const count = dialog.querySelector('.zoom-count');
+        const prev = dialog.querySelector('.zoom-prev');
+        const next = dialog.querySelector('.zoom-next');
+        let items = [];
+        let index = 0;
+        const show = (i) => {
+          index = (i + items.length) % items.length;
+          const link = items[index];
+          img.src = link.href;
+          img.alt = link.dataset.zoomAlt || '';
+          text.textContent = link.dataset.zoomAlt || '';
+          const many = items.length > 1;
+          count.textContent = many ? `${index + 1} / ${items.length}` : '';
+          prev.hidden = next.hidden = !many;
+          if (many) for (const j of [index - 1, index + 1]) new Image().src = items[(j + items.length) % items.length].href;
+        };
         document.addEventListener('click', (event) => {
           const link = event.target.closest('a.zoom-link');
           if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
           event.preventDefault();
-          img.src = link.href;
-          img.alt = link.dataset.zoomAlt || '';
-          caption.textContent = link.dataset.zoomAlt || '';
+          const group = link.dataset.zoomGroup;
+          // One entry per image: the same file may appear twice in a group.
+          const all = group ? [...document.querySelectorAll(`a.zoom-link[data-zoom-group="${group}"]`)] : [link];
+          items = all.filter((a, i) => all.findIndex((b) => b.href === a.href) === i);
           dialog.showModal();
+          show(Math.max(0, items.findIndex((a) => a.href === link.href)));
+        });
+        prev.addEventListener('click', () => show(index - 1));
+        next.addEventListener('click', () => show(index + 1));
+        dialog.addEventListener('keydown', (event) => {
+          if (items.length < 2) return;
+          if (event.key === 'ArrowLeft') { event.preventDefault(); show(index - 1); }
+          if (event.key === 'ArrowRight') { event.preventDefault(); show(index + 1); }
+        });
+        let startX = null;
+        dialog.addEventListener('pointerdown', (event) => { if (event.pointerType !== 'mouse') startX = event.clientX; });
+        dialog.addEventListener('pointerup', (event) => {
+          if (startX === null || items.length < 2) return;
+          const dx = event.clientX - startX;
+          startX = null;
+          if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
         });
         dialog.addEventListener('click', (event) => {
           if (event.target === dialog || event.target.classList.contains('zoom-figure')) dialog.close();

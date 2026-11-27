@@ -13,9 +13,13 @@ interface Props {
   /** Class for the zoom link wrapping the image (e.g. to make it fill its parent). */
   linkClass?: string;
   zoom?: boolean;
+  /** Zoom carousel group (the project slug): the dialog steps through every link in the same group. */
+  group?: string;
+  /** Render only the hidden zoom link, no image: a screenshot reachable from the carousel but not shown on the page. */
+  zoomOnly?: boolean;
 }
 
-const { shot, sizes, class: className = '', loading = 'lazy', linkClass = '', zoom = true } = Astro.props;
+const { shot, sizes, class: className = '', loading = 'lazy', linkClass = '', zoom = true, group, zoomOnly = false } = Astro.props;
 const widths = shot.kind === 'phone' ? [240, 360, 480, 640] : [480, 800, 1200, 1600, 2000];
 const image = {
   src: shot.src,
@@ -32,11 +36,14 @@ const large = zoom
 ---
 
 {
-  large ? (
+  zoomOnly && large ? (
+    <a href={large.src} class="zoom-link" data-zoom-group={group} data-zoom-alt={shot.alt} hidden tabindex="-1" aria-hidden="true"></a>
+  ) : large ? (
     <a
       href={large.src}
       class:list={['zoom-link block cursor-zoom-in', linkClass]}
       data-zoom-alt={shot.alt}
+      data-zoom-group={group}
       aria-label={`${t(lang, 'zoom.open')}: ${shot.alt}`}
     >
       <Image {...image} class:list={['block h-auto w-full', className]} />
