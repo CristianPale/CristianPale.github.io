@@ -229,3 +229,82 @@ h3 {
   background: var(--lamp);
   box-shadow: 0 0 0 3px rgb(224 88 61 / 0.18);
 }
+
+/* ---------- Zoom dialog: the screenshot projected large in the dark booth ---------- */
+.zoom-dialog {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--booth);
+  color: var(--tungsten);
+}
+.zoom-dialog[open] {
+  display: grid;
+  place-items: center;
+}
+.zoom-dialog::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+.zoom-figure {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  width: 100%;
+  height: 100%;
+  align-content: center;
+  margin: 0;
+  padding: 64px 16px 24px;
+  cursor: zoom-out;
+}
+.zoom-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(94vw, 1600px);
+  max-height: calc(100dvh - 140px);
+  background: #000;
+  box-shadow: 0 40px 90px -30px rgb(239 229 210 / 0.18);
+  cursor: default;
+}
+.zoom-caption {
+  max-width: 62ch;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--tungsten-dim);
+}
+.zoom-close {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--rule);
+  background: var(--booth-2);
+  color: var(--tungsten);
+  cursor: pointer;
+}
+.zoom-close:hover {
+  border-color: var(--tungsten-dim);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .zoom-dialog[open] .zoom-img {
+    animation: zoom-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+@keyframes zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

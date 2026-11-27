@@ -1,15 +1,21 @@
 ---
-import { Image } from 'astro:assets';
+// A screenshot. By default it is also a link to a large version of itself: the Base layout's script
+// opens it in the zoom dialog; without JS the link simply opens the large image.
+import { Image, getImage } from 'astro:assets';
 import type { Shot } from '../data/projects';
+import { t } from '../i18n/ui';
 
 interface Props {
   shot: Shot;
   sizes: string;
   class?: string;
   loading?: 'eager' | 'lazy';
+  /** Class for the zoom link wrapping the image (e.g. to make it fill its parent). */
+  linkClass?: string;
+  zoom?: boolean;
 }
 
-const { shot, sizes, class: className = '', loading = 'lazy' } = Astro.props;
+const { shot, sizes, class: className = '', loading = 'lazy', linkClass = '', zoom = true } = Astro.props;
 const widths = shot.kind === 'phone' ? [240, 360, 480, 640] : [480, 800, 1200, 1600, 2000];
 const image = {
   src: shot.src,
@@ -19,6 +25,23 @@ const image = {
   loading,
   decoding: 'async' as const,
 };
+const lang = Astro.url.pathname.startsWith('/en/') ? 'en' : 'it';
+const large = zoom
+  ? await getImage({ src: shot.src, width: Math.min(shot.src.width, shot.kind === 'phone' ? 1200 : 2400), format: 'webp' })
+  : undefined;
 ---
 
-<Image {...image} class:list={['block h-auto w-full', className]} />
+{
+  large ? (
+    <a
+      href={large.src}
+      class:list={['zoom-link block cursor-zoom-in', linkClass]}
+      data-zoom-alt={shot.alt}
+      aria-label={`${t(lang, 'zoom.open')}: ${shot.alt}`}
+    >
+      <Image {...image} class:list={['block h-auto w-full', className]} />
+    </a>
+  ) : (
+    <Image {...image} class:list={['block h-auto w-full', className]} />
+  )
+}
