@@ -6,6 +6,8 @@ import Rack from './Rack.astro';
 import { t, homeUrl, anchors, about, skills, type Lang } from '../i18n/ui';
 import { site } from '../data/site';
 import { visibleProjects } from '../data/projects';
+import { Image } from 'astro:assets';
+import portrait from '../assets/about/cristian.webp';
 
 interface Props {
   lang: Lang;
@@ -46,7 +48,13 @@ const contacts = [
   <!-- After the screening: about, skills, contacts -->
   <div class="mx-auto max-w-[1240px] border-t border-rule px-5 pb-28 pt-20 md:px-8">
     <section id={anchor.about} class="grid scroll-mt-6 gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16" aria-labelledby="about-title">
-      <h2 id="about-title" class="font-display text-[28px] font-extrabold uppercase leading-none">{t(lang, 'about.title')}</h2>
+      <div>
+        <h2 id="about-title" class="font-display text-[28px] font-extrabold uppercase leading-none">{t(lang, 'about.title')}</h2>
+        <!-- Portrait, framed like a screen. No zoom: it is a face, not a screenshot to inspect. -->
+        <div class="screen mt-7 w-[58%] max-w-[260px]">
+          <Image src={portrait} alt={t(lang, 'about.portraitAlt')} widths={[260, 400, 520, 800]} sizes="(min-width: 1024px) 260px, 58vw" class="block h-auto w-full" />
+        </div>
+      </div>
       <div class="space-y-5">
         <p class="max-w-[40ch] text-[clamp(1.4rem,2.4vw,1.9rem)] leading-[1.3] tracking-[-0.015em]">{about[lang][0]}</p>
         {about[lang].slice(1).map((paragraph) => <p class="max-w-[62ch] text-[17px] leading-[1.6] text-tungsten-dim">{paragraph}</p>)}
