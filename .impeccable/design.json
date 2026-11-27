@@ -258,8 +258,8 @@
       },
       {
         "name": "screen-light",
-        "value": "filter 1.1s cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Dark reel (brightness 0.12, blur 2px) to lit."
+        "value": "opacity 0.9s, filter 1.4s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Dark reel (image hidden, plain black screen) fades up from brightness 0.5 and 3px blur to lit."
       },
       {
         "name": "cue-flash",

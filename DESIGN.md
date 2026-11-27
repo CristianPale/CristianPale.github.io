@@ -104,7 +104,6 @@ components:
     textColor: "{colors.tungsten}"
     typography: "{typography.sheet}"
     rounded: "{rounded.none}"
-    width: "300px"
   language-pill:
     textColor: "{colors.tungsten-dim}"
     rounded: "{rounded.pill}"
@@ -188,7 +187,7 @@ A warm near-black booth lit only by tungsten, with one red lamp for live state.
 
 A centred 1240px container with 20px gutters on phones and 32px from md. The entrance is a two-column grid at lg (1fr / 1.05fr, gap 56px): name, role, intro and hint left, rack right; it stacks below lg, where the rack bleeds to the screen edges below sm. The rack is a three-column grid of cans (gap 14px, 20px at md).
 
-Each reel is a full-width section with a top rule, 64px top / 96px bottom on phones and 80px / 112px from md. Anatomy: leader countdown (64px), then title and media line on one baseline, then at lg a grid of screen (minmax(0,1fr)) and a 300px sheet column, gap 44px; the still (46%, max 170px) hangs under the sheet. Phone-only screens cap at 340px. The changeover row closes the reel 64px below.
+Each reel is a full-width section with a top rule, 64px top / 96px bottom on phones and 80px / 112px from md. Anatomy: leader countdown (64px), then title and media line on one baseline, then the projection wall: the main screen and, when the project has one, a portrait still framed as a second screen beside it. From md up the two sit in one row at the same height (each takes flex-grow equal to its image's aspect ratio, gap 28px; the still fills the row height with object-fit cover, top-anchored); on phones they stack and the still is 58% wide, max 300px. Below the wall, 32px down, the projectionist's sheet runs full width: a two-column table on phones, one row of four columns from md (year 6rem, status, film stock, links). The changeover row closes the reel 64px below.
 
 After the screening and in the case-study notes, sections use a 1fr / 2fr grid at lg (gap 64px): section head left, content right, 80px apart, each divided by a 1px rule with 40px above the content.
 
@@ -233,13 +232,13 @@ A booth-data row: "Reel change" (or "End of screening"), a 1px dashed rule, and 
 A 72px header row: name (15px semibold) left; reels, about and contact links in dim 15px that turn tungsten and underline on hover (reels and about hide below sm); then the language pill (13px medium, 1px rule border, 4px 12px) whose border and text turn tungsten on hover. A skip link appears on focus as a tungsten box with booth text. Footer: rule above, dim 14px copyright and a GitHub source link.
 
 ### Links and Icons
-Body links use the default underline (1px, offset 0.22em); contact links are 6px offset and thicken to 2px on hover, with a leading icon and a trailing up-right arrow that nudges up and right over 300ms. Icons are Phosphor regular, inlined SVG, `aria-hidden`, and appear only beside links.
+Body links use the default underline (1px, offset 0.22em); contact links are 6px offset and thicken to 2px on hover, with a leading icon and, on external links only (not the email), a trailing up-right arrow that nudges up and right over 300ms. Icons are Phosphor regular, inlined SVG, `aria-hidden`, and appear only beside links.
 
 ### Focus
 Every focusable element uses a 2px outline in currentColor, offset 4px.
 
 ### Motion: The Screening
-The one authored moment, run by an inline script in Base.astro. With JS, IntersectionObserver and `prefers-reduced-motion: no-preference`, reels below 60% of the first viewport start dark (`is-dark`: shot at brightness 0.12 and 2px blur) with the leader at 3. When 15% of a reel enters view, the leader counts 3-2-1 at 700ms per step with the sweep turning, then the reel becomes `is-lit`: the shot clears over 1.1s (cubic-bezier(0.16, 1, 0.3, 1)) and the cue flashes once (3.6s, after 2.2s). Each reel plays once. Reels already in view at load are lit at once. Without JS or with reduced motion every screen is lit and the leader reads 1. Smooth scrolling also applies only without reduced motion.
+The one authored moment, run by an inline script in Base.astro. With JS, IntersectionObserver and `prefers-reduced-motion: no-preference`, reels below 60% of the first viewport start dark (`is-dark`: the shot is hidden, opacity 0, so the screen is plain black) with the leader at 3. When 15% of a reel enters view, the leader counts 3-2-1 at 700ms per step with the sweep turning, then the reel becomes `is-lit`: the shot fades up over 0.9s from brightness 0.5 and 3px blur, sharpening over 1.4s (cubic-bezier(0.16, 1, 0.3, 1)) and the cue flashes once (3.6s, after 2.2s). Each reel plays once. Reels already in view at load are lit at once. Without JS or with reduced motion every screen is lit and the leader reads 1. Smooth scrolling also applies only without reduced motion.
 
 ## Do's and Don'ts
 

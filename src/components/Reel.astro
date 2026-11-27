@@ -44,52 +44,59 @@ const status = `${text.status}${project.repoPrivate && !project.repoUrl ? `, ${t
       <p class="text-[18px] italic text-tungsten-dim">{text.medium}</p>
     </div>
 
-    <div class="mt-9 grid gap-9 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start lg:gap-11">
+    <!-- The projection wall: the main screen and, when there is one, a portrait still as a second screen
+         beside it at the same height (from md up, flex-grow is each image's aspect ratio via --grow). -->
+    <div class="mt-9 flex flex-col gap-6 md:flex-row md:items-stretch md:gap-7">
       {screen && (
-        <div class:list={['screen', screen.kind === 'phone' && 'max-w-[340px]']}>
+        <div class="screen md:min-w-0 md:[flex:var(--grow)_1_0]" style={`--grow:${(screen.src.width / screen.src.height).toFixed(3)}`}>
           <span class="cue" aria-hidden="true"></span>
-          <Shot shot={screen} sizes={screen.kind === 'phone' ? '340px' : '(min-width: 1240px) 860px, (min-width: 1024px) 70vw, 100vw'} />
+          <Shot shot={screen} sizes={screen.kind === 'phone' ? '340px' : '(min-width: 1240px) 860px, (min-width: 768px) 70vw, 100vw'} />
         </div>
       )}
+      {still && (
+        <figure class="w-[58%] max-w-[300px] md:flex md:w-auto md:min-w-0 md:max-w-none md:flex-col md:[flex:var(--grow)_1_0]" style={`--grow:${(still.src.width / still.src.height).toFixed(3)}`}>
+          <!-- From md up the still fills the row's height (set by the main screen); a few pixels of the phone's bottom may crop. -->
+          <div class="screen md:min-h-0 md:flex-1"><Shot shot={still} sizes="(min-width: 768px) 300px, 58vw" class="md:h-full md:object-cover md:object-top" /></div>
+          <figcaption class="sr-only">{t(lang, 'reel.still')}</figcaption>
+        </figure>
+      )}
+    </div>
 
-      <div>
-        <div class="border border-rule bg-booth-2">
-          <dl class="grid grid-cols-[7.5rem_1fr] text-[14px] leading-[1.4]">
-            <dt class="border-b border-r border-rule px-3.5 py-2.5 text-tungsten-dim">{t(lang, 'case.year')}</dt>
-            <dd class="booth-data border-b border-rule px-3.5 py-2.5 text-[13px]">{project.year}</dd>
-            <dt class="border-b border-r border-rule px-3.5 py-2.5 text-tungsten-dim">{t(lang, 'case.status')}</dt>
-            <dd class="lamp flex gap-2 border-b border-rule px-3.5 py-2.5">{status}</dd>
-            <dt class="border-b border-r border-rule px-3.5 py-2.5 text-tungsten-dim">{t(lang, 'reel.stock')}</dt>
-            <dd class="border-b border-rule px-3.5 py-2.5">{project.stack.slice(0, 8).join(', ')}</dd>
-          </dl>
-          <div class="flex flex-col gap-2.5 px-3.5 pb-4 pt-4 text-[15px]">
-            {showEnter && (
-              <a href={projectUrl(lang, project.slug)} class="group flex justify-between gap-3 border-b border-rule pb-2.5 no-underline hover:underline">
-                {t(lang, 'reel.enter')}
-                <Icon name="arrow-right" class="size-4 shrink-0 self-center transition-transform duration-300 group-hover:translate-x-1" />
-              </a>
-            )}
-            {project.siteUrl && (
-              <a href={project.siteUrl} class="flex justify-between gap-3 border-b border-rule pb-2.5 no-underline hover:underline">
-                {siteLabel}
-                <Icon name="arrow-up-right" class="size-4 shrink-0 self-center" />
-              </a>
-            )}
-            {project.repoUrl && (
-              <a href={project.repoUrl} class="flex justify-between gap-3 border-b border-rule pb-2.5 no-underline hover:underline">
-                {t(lang, 'projects.repo')}
-                <Icon name="arrow-up-right" class="size-4 shrink-0 self-center" />
-              </a>
-            )}
-          </div>
+    <!-- The projectionist's sheet: a table on phones, one row of columns from md up. -->
+    <div class="mt-8 border border-rule bg-booth-2 md:grid md:grid-cols-[6rem_minmax(0,1.3fr)_minmax(0,2fr)_minmax(0,1.3fr)]">
+      <dl class="contents text-[14px] leading-[1.4] max-md:grid max-md:grid-cols-[7.5rem_1fr]">
+        <div class="contents md:block md:border-r md:border-rule">
+          <dt class="border-b border-r border-rule px-3.5 py-2.5 text-tungsten-dim md:border-r-0">{t(lang, 'case.year')}</dt>
+          <dd class="booth-data border-b border-rule px-3.5 py-2.5 text-[13px] md:border-b-0">{project.year}</dd>
         </div>
-
-        {still && (
-          <figure class="mt-6 w-[46%] max-w-[170px]">
-            <Shot shot={still} sizes="170px" class="border border-rule" />
-            <figcaption class="booth-data mt-2 text-tungsten-dim">{t(lang, 'reel.still')}</figcaption>
-          </figure>
-        )}
+        <div class="contents md:block md:border-r md:border-rule">
+          <dt class="border-b border-r border-rule px-3.5 py-2.5 text-tungsten-dim md:border-r-0">{t(lang, 'case.status')}</dt>
+          <dd class="lamp flex gap-2 border-b border-rule px-3.5 py-2.5 md:border-b-0">{status}</dd>
+        </div>
+        <div class="contents md:block md:border-r md:border-rule">
+          <dt class="border-b border-r border-rule px-3.5 py-2.5 text-tungsten-dim md:border-r-0">{t(lang, 'reel.stock')}</dt>
+          <dd class="border-b border-rule px-3.5 py-2.5 md:border-b-0">{project.stack.slice(0, 8).join(', ')}</dd>
+        </div>
+      </dl>
+      <div class="flex flex-col gap-2.5 px-3.5 pb-4 pt-4 text-[15px] md:pt-3">
+          {showEnter && (
+            <a href={projectUrl(lang, project.slug)} class="group flex justify-between gap-3 border-b border-rule pb-2.5 no-underline hover:underline">
+              {t(lang, 'reel.enter')}
+              <Icon name="arrow-right" class="size-4 shrink-0 self-center transition-transform duration-300 group-hover:translate-x-1" />
+            </a>
+          )}
+          {project.siteUrl && (
+            <a href={project.siteUrl} class="flex justify-between gap-3 border-b border-rule pb-2.5 no-underline hover:underline">
+              {siteLabel}
+              <Icon name="arrow-up-right" class="size-4 shrink-0 self-center" />
+            </a>
+          )}
+          {project.repoUrl && (
+            <a href={project.repoUrl} class="flex justify-between gap-3 border-b border-rule pb-2.5 no-underline hover:underline">
+              {t(lang, 'projects.repo')}
+              <Icon name="arrow-up-right" class="size-4 shrink-0 self-center" />
+            </a>
+          )}
       </div>
     </div>
 
