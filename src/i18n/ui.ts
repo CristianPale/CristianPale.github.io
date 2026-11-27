@@ -157,20 +157,20 @@ export function projectUrl(lang: Lang, slug: string): string {
 export const about = {
   it: [
     'Sviluppo applicazioni dal database all’interfaccia, come sviluppatore full‑stack dal 2021.',
-    'Nel lavoro mi occupo di portali aziendali con Java e Spring Boot, Angular e database Oracle e PostgreSQL. Nei progetti personali uso anche Ionic e Capacitor per le app mobile.',
+    'Nel lavoro sviluppo software per la gestione di missioni spaziali, con Java, Spring e Angular. Prima ho lavorato su portali aziendali con database Oracle e PostgreSQL. Nei progetti personali uso anche Ionic e Capacitor per le app mobile.',
     'Negli ultimi progetti ho messo i modelli linguistici dentro prodotti veri: un narratore per un gioco di ruolo, la generazione di schede di allenamento. Mi interessa decidere cosa lasciare al modello e cosa deve restare codice deterministico e testato.',
     'Porto i progetti fino al rilascio: build iOS e Android, server Linux, backup, monitoraggio, e documentazione per chi li usa.',
   ],
   en: [
     'I build applications from the database to the interface, as a full‑stack developer since 2021.',
-    'At work I build business portals with Java and Spring Boot, Angular, and Oracle and PostgreSQL databases. In my own projects I also use Ionic and Capacitor for mobile apps.',
+    'At work I build software for managing space missions, with Java, Spring and Angular. Before that I worked on business portals with Oracle and PostgreSQL databases. In my own projects I also use Ionic and Capacitor for mobile apps.',
     'In my recent projects I put language models inside real products: a narrator for a role-playing game, a generator for volleyball training plans. I care about deciding what the model should do and what must stay deterministic, tested code.',
     'I take projects all the way to release: iOS and Android builds, Linux servers, backups, monitoring, and documentation for the people who use them.',
   ],
 } satisfies Record<Lang, string[]>;
 
 export const skills = [
-  { key: 'skills.backend', items: ['Java', 'Spring Boot', 'Node.js'] },
+  { key: 'skills.backend', items: ['Java', 'Spring Boot', 'Struts', 'Node.js'] },
   { key: 'skills.frontend', items: ['TypeScript', 'JavaScript', 'Angular', 'HTML', 'CSS', 'Tailwind CSS', 'Ionic', 'Capacitor', 'React'] },
   { key: 'skills.data', items: ['PostgreSQL', 'Oracle', 'MySQL', 'SQLite', 'pgvector', 'Flyway'] },
   { key: 'skills.ai', items: ['Claude API', 'Gemini API', 'RAG', 'Embeddings', 'Prompt design'] },
