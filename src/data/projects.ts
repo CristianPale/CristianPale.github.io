@@ -2,9 +2,14 @@ import type { ImageMetadata } from 'astro';
 import type { Lang } from '../i18n/ui';
 
 import dhSite from '../assets/projects/duskhearth/site.png';
+import dhStoryIt from '../assets/projects/duskhearth/story-it.webp';
 import dhStoryEn from '../assets/projects/duskhearth/story-en.webp';
-import dhPaceEn from '../assets/projects/duskhearth/pace-en.webp';
-import dhPaceIt from '../assets/projects/duskhearth/pace-it.webp';
+import dhCombatIt from '../assets/projects/duskhearth/combat-it.webp';
+import dhCombatEn from '../assets/projects/duskhearth/combat-en.webp';
+import dhRollsIt from '../assets/projects/duskhearth/rolls-it.webp';
+import dhRollsEn from '../assets/projects/duskhearth/rolls-en.webp';
+import dhCharacterIt from '../assets/projects/duskhearth/character-it.webp';
+import dhCharacterEn from '../assets/projects/duskhearth/character-en.webp';
 import rlCover from '../assets/projects/ringlife/cover.png';
 import rlToday from '../assets/projects/ringlife/today-it.webp';
 import rlSettings from '../assets/projects/ringlife/settings-it.webp';
@@ -85,7 +90,7 @@ export const projects: Project[] = [
         medium: 'App iOS e Android',
         summary:
           'Ogni giocatore scrive la sua mossa quando ha tempo. Quando tutto il gruppo ha agito, un narratore AI racconta cosa succede. Le campagne vanno avanti al ritmo del gruppo, senza serate da organizzare.',
-        status: 'Beta privata (TestFlight e APK)',
+        status: 'In arrivo su App Store e Google Play',
         built: [
           'Un motore di regole deterministico nel backend: il modello interpreta l’azione e racconta l’esito, mentre prove, danni, cure, bottino e negozi li calcola il codice.',
           'Una memoria narrativa su cinque livelli: tabelle per personaggi, luoghi e fazioni, più fatti e riassunti indicizzati con pgvector e recuperati con un ranking che combina similarità, entità citate e recenza.',
@@ -93,6 +98,7 @@ export const projects: Project[] = [
           'La creazione del personaggio guidata, con validazione del background e generazione dell’aspetto tramite AI.',
           'Il monitoraggio dei costi LLM: ogni chiamata registrata con token e costo, circuit breaker a tre soglie e avvisi su Telegram.',
           'Due lingue allo stesso tavolo: ogni giocatore legge la storia in italiano o in inglese, con le traduzioni in cache.',
+          'Un inventario che conta: peso e carico in base alla Forza, zaini e borse con una capienza, torce, razioni e pergamene che si consumano quando le usi, anche solo raccontandolo.',
         ],
         decisions: [
           {
@@ -110,8 +116,10 @@ export const projects: Project[] = [
         ],
         cover: { src: dhSite, alt: 'Home page del sito duskhearth.app', kind: 'wide' },
         gallery: [
-          { src: dhStoryEn, alt: 'Schermata della storia con la narrazione dell’ultimo turno (interfaccia in inglese)', kind: 'phone' },
-          { src: dhPaceIt, alt: 'Storia: la tua azione è inviata, il prossimo turno arriva tra sei ore', kind: 'phone' },
+          { src: dhStoryIt, alt: 'La Storia: la narrazione dell’ultimo turno e il riquadro per scrivere l’azione', kind: 'phone' },
+          { src: dhCombatIt, alt: 'Un turno di combattimento: ordine di iniziativa, eroi e nemici', kind: 'phone' },
+          { src: dhRollsIt, alt: 'Il risultato di una prova di Atletica: 17 più 5 fa 22, successo', kind: 'phone' },
+          { src: dhCharacterIt, alt: 'La scheda del personaggio con punti ferita, classe armatura e caratteristiche', kind: 'phone' },
         ],
       },
       en: {
@@ -120,7 +128,7 @@ export const projects: Project[] = [
         medium: 'iOS and Android app',
         summary:
           'Each player writes their move when they have time. Once the whole party has acted, an AI narrator tells what happens. Campaigns move at the group’s pace, with no game nights to schedule.',
-        status: 'Private beta (TestFlight and APK)',
+        status: 'Coming to the App Store and Google Play',
         built: [
           'A deterministic rules engine in the backend: the model reads the action and narrates the outcome, while checks, damage, healing, loot and shops are computed in code.',
           'A five-layer narrative memory: tables for characters, places and factions, plus facts and summaries indexed with pgvector and retrieved with a ranking that mixes similarity, mentioned entities and recency.',
@@ -128,6 +136,7 @@ export const projects: Project[] = [
           'Guided character creation, with AI validation of the background and AI-generated appearance.',
           'LLM cost monitoring: every call logged with tokens and cost, a three-threshold circuit breaker and Telegram alerts.',
           'Two languages at one table: each player reads the story in Italian or English, with cached translations.',
+          'An inventory that matters: weight and encumbrance based on Strength, backpacks and pouches with a capacity, and torches, rations and scrolls that run out when you use them, even if you only narrate it.',
         ],
         decisions: [
           {
@@ -145,8 +154,10 @@ export const projects: Project[] = [
         ],
         cover: { src: dhSite, alt: 'Home page of the duskhearth.app website', kind: 'wide' },
         gallery: [
-          { src: dhStoryEn, alt: 'Story screen: the narration of the last turn', kind: 'phone' },
-          { src: dhPaceEn, alt: 'Story screen: your action is sent, the next turn arrives in six hours', kind: 'phone' },
+          { src: dhStoryEn, alt: 'The Story: the narration of the last turn and the box to write your action', kind: 'phone' },
+          { src: dhCombatEn, alt: 'A combat turn: initiative order, heroes and enemies', kind: 'phone' },
+          { src: dhRollsEn, alt: 'The result of an Athletics check: 17 plus 5 makes 22, a success', kind: 'phone' },
+          { src: dhCharacterEn, alt: 'The character sheet with hit points, armour class and ability scores', kind: 'phone' },
         ],
       },
     },
