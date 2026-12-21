@@ -85,8 +85,8 @@ export const projects: Project[] = [
       'GitHub Actions',
     ],
     siteUrl: 'https://duskhearth.app',
-    appStoreUrl: 'https://apps.apple.com/app/id6809811734',
-    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.duskhearth.app',
+    appStoreUrl: 'https://apps.apple.com/app/apple-store/id6809811734?pt=128882198&ct=portfolio&mt=8',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.duskhearth.app&referrer=utm_source%3Dportfolio%26utm_medium%3Dreferral%26utm_campaign%3Dlancio_dic26',
     repoPrivate: true,
     text: {
       it: {
