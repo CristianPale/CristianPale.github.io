@@ -50,6 +50,9 @@ export interface Project {
   year: string;
   stack: string[];
   siteUrl?: string;
+  /** Store pages, shown as links in the projectionist's sheet when present. */
+  appStoreUrl?: string;
+  playStoreUrl?: string;
   repoUrl?: string;
   /** true when the product is released and in use (green status lamp); false while it is not out yet (red). */
   live: boolean;
@@ -82,6 +85,8 @@ export const projects: Project[] = [
       'GitHub Actions',
     ],
     siteUrl: 'https://duskhearth.app',
+    appStoreUrl: 'https://apps.apple.com/app/id6809811734',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.duskhearth.app',
     repoPrivate: true,
     text: {
       it: {

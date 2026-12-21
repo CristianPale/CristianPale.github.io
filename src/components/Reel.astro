@@ -95,6 +95,18 @@ const status = `${text.status}${project.repoPrivate && !project.repoUrl ? `, ${t
               <Icon name="arrow-up-right" class="size-4 shrink-0 self-center" />
             </a>
           )}
+          {project.appStoreUrl && (
+            <a href={project.appStoreUrl} class="flex justify-between gap-3 border-b border-rule pb-2.5 no-underline hover:underline">
+              App Store
+              <Icon name="arrow-up-right" class="size-4 shrink-0 self-center" />
+            </a>
+          )}
+          {project.playStoreUrl && (
+            <a href={project.playStoreUrl} class="flex justify-between gap-3 border-b border-rule pb-2.5 no-underline hover:underline">
+              Google Play
+              <Icon name="arrow-up-right" class="size-4 shrink-0 self-center" />
+            </a>
+          )}
           {project.repoUrl && (
             <a href={project.repoUrl} class="flex justify-between gap-3 border-b border-rule pb-2.5 no-underline hover:underline">
               {t(lang, 'projects.repo')}
