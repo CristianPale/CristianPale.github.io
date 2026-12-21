@@ -63,7 +63,7 @@ export const projects: Project[] = [
     slug: 'duskhearth',
     name: 'Duskhearth',
     visible: true,
-    live: false,
+    live: true,
     year: '2026',
     stack: [
       'Java 21',
@@ -90,7 +90,7 @@ export const projects: Project[] = [
         medium: 'App iOS e Android',
         summary:
           'Ogni giocatore scrive la sua mossa quando ha tempo. Quando tutto il gruppo ha agito, un narratore AI racconta cosa succede. Le campagne vanno avanti al ritmo del gruppo, senza serate da organizzare.',
-        status: 'In arrivo su App Store e Google Play',
+        status: 'Su App Store e Google Play',
         built: [
           'Un motore di regole deterministico nel backend: il modello interpreta l’azione e racconta l’esito, mentre prove, danni, cure, bottino e negozi li calcola il codice.',
           'Una memoria narrativa su cinque livelli: tabelle per personaggi, luoghi e fazioni, più fatti e riassunti indicizzati con pgvector e recuperati con un ranking che combina similarità, entità citate e recenza.',
@@ -128,7 +128,7 @@ export const projects: Project[] = [
         medium: 'iOS and Android app',
         summary:
           'Each player writes their move when they have time. Once the whole party has acted, an AI narrator tells what happens. Campaigns move at the group’s pace, with no game nights to schedule.',
-        status: 'Coming to the App Store and Google Play',
+        status: 'On the App Store and Google Play',
         built: [
           'A deterministic rules engine in the backend: the model reads the action and narrates the outcome, while checks, damage, healing, loot and shops are computed in code.',
           'A five-layer narrative memory: tables for characters, places and factions, plus facts and summaries indexed with pgvector and retrieved with a ranking that mixes similarity, mentioned entities and recency.',
