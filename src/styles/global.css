@@ -177,6 +177,10 @@ h3 {
   pointer-events: none;
   background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgb(0 0 0 / 0.42) 100%);
 }
+/* A phone screenshot has its UI right up to the edges: no vignette over it. */
+.screen-phone::after {
+  background: none;
+}
 .cue {
   position: absolute;
   top: 7%;

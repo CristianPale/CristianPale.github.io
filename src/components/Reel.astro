@@ -57,8 +57,8 @@ const status = `${text.status}${project.repoPrivate && !project.repoUrl ? `, ${t
       )}
       {still && (
         <figure class="w-[58%] max-w-[300px] md:flex md:w-auto md:min-w-0 md:max-w-none md:flex-col md:[flex:var(--grow)_1_0]" style={`--grow:${(still.src.width / still.src.height).toFixed(3)}`}>
-          <!-- From md up the still fills the row's height (set by the main screen); a few pixels of the phone's bottom may crop. -->
-          <div class="screen md:min-h-0 md:flex-1"><Shot shot={still} group={project.slug} sizes="(min-width: 768px) 300px, 58vw" class="md:h-full md:object-cover md:object-top" linkClass="md:h-full" /></div>
+          <!-- From md up the still fills the row's height (set by the main screen); the phone is contained, never cropped on the sides. -->
+          <div class="screen screen-phone md:min-h-0 md:flex-1"><Shot shot={still} group={project.slug} sizes="(min-width: 768px) 300px, 58vw" class="md:h-full md:object-contain" linkClass="md:h-full" /></div>
           <figcaption class="sr-only">{t(lang, 'reel.still')}</figcaption>
         </figure>
       )}
